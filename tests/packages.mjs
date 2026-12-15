@@ -64,3 +64,12 @@ test('access release stays idempotent on a clean Linux-style LF checkout',()=>{
  const pin=JSON.parse(fs.readFileSync('access-npm-release.json','utf8'));fs.copyFileSync(pin.archive,path.join(target,pin.archive));
  const result=spawnSync(process.execPath,['scripts/release-access.mjs'],{cwd:target,encoding:'utf8',windowsHide:true});assert.equal(result.status,0,result.stderr);assert.match(result.stdout,/unchanged/);
 });
+
+test('standalone consumers receive the canonical application frame, surfaces, overview and existing logo',async()=>{
+ const {applicationUI,platformLogo}=await import('@stvoo/ui/classes');
+ const {DEFAULT_LOGO_DATA_URL}=await import('../packages/stvoo-access/default-logo.mjs');
+ assert.equal(platformLogo,DEFAULT_LOGO_DATA_URL);
+ const css=postcss.parse(fs.readFileSync('packages/stvoo-ui/standalone.css','utf8'));
+ const selectors=new Set();css.walkRules(rule=>selectors.add(rule.selector));
+ for(const name of [applicationUI.header,applicationUI.main,applicationUI.navigation,'workspace-spotlight','workspace-pulse','surface'])assert.ok(selectors.has('.stvoo-ui .'+name),'Missing canonical style: '+name);
+});

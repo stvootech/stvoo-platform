@@ -24,6 +24,10 @@ const sources=fs.readdirSync(path.join(library,'src')).filter(name=>/\.tsx?$/.te
 const program=ts.createProgram(sources,{target:ts.ScriptTarget.ES2022,module:ts.ModuleKind.CommonJS,moduleResolution:ts.ModuleResolutionKind.Node10,jsx:ts.JsxEmit.ReactJSX,esModuleInterop:true,strict:true,skipLibCheck:true,declaration:true,newLine:ts.NewLineKind.LineFeed,rootDir:path.join(library,'src'),outDir:path.join(library,'dist')});
 const diagnostics=ts.getPreEmitDiagnostics(program);if(diagnostics.length){console.error(ts.formatDiagnosticsWithColorAndContext(diagnostics,{getCanonicalFileName:p=>p,getCurrentDirectory:()=>root,getNewLine:()=> '\n'}));process.exit(1);}
 if(program.emit().emitSkipped)throw new Error('UI compilation failed.');
+// Package the existing platform brand asset without a consumer-owned copy.
+const {DEFAULT_LOGO_DATA_URL}=await import(new URL('../packages/stvoo-access/default-logo.mjs',import.meta.url));
+const classesFile=path.join(library,'dist/classes.js');
+fs.writeFileSync(classesFile,fs.readFileSync(classesFile,'utf8').replace('__STVOO_PLATFORM_LOGO__',DEFAULT_LOGO_DATA_URL));
 const files={};
 function hash(directory,relative=''){for(const entry of fs.readdirSync(directory,{withFileTypes:true})){const key=path.posix.join(relative,entry.name);if(entry.isDirectory())hash(path.join(directory,entry.name),key);else if(entry.name!=='ui-manifest.json')files[key]=createHash('sha256').update(fs.readFileSync(path.join(directory,entry.name))).digest('hex');}}
 for(const item of metadata.files){const file=path.join(library,item);if(item==='ui-manifest.json')continue;if(fs.statSync(file).isDirectory())hash(file,item);else files[item]=createHash('sha256').update(fs.readFileSync(file)).digest('hex');}

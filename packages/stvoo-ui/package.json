@@ -1,6 +1,6 @@
 {
   "name": "@stvoo/ui",
-  "version": "0.1.9",
+  "version": "0.1.13",
   "description": "Shared Stvoo design foundations and application-independent UI primitives",
   "private": true,
   "type": "commonjs",

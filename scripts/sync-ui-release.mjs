@@ -24,7 +24,7 @@ metadata.dependencies={...metadata.dependencies,'@stvoo/ui':'file:'+path.relativ
 if(modular&&!metadata.scripts.build.includes('check-ui-package'))metadata.scripts.build='node ../../scripts/check-ui-package.mjs && '+metadata.scripts.build;
 changes.set(packageFile,Buffer.from(JSON.stringify(metadata,null,2)+'\n'));
 const ownerFile=path.join(target,'package.json'),owner=JSON.parse(fs.readFileSync(ownerFile,'utf8'));
-if(modular){owner.scripts['ui:check']='node scripts/check-ui-package.mjs';if(!owner.scripts['build:hosted'].startsWith('node scripts/check-ui-package'))owner.scripts['build:hosted']='node scripts/check-ui-package.mjs && '+owner.scripts['build:hosted'];changes.set(ownerFile,Buffer.from(JSON.stringify(owner,null,2)+'\n'));}
+if(modular){owner.scripts['ui:check']='node scripts/check-ui-package.mjs';if(!owner.scripts['build:hosted'].includes('node scripts/check-ui-package.mjs'))owner.scripts['build:hosted']='node scripts/check-ui-package.mjs && '+owner.scripts['build:hosted'];changes.set(ownerFile,Buffer.from(JSON.stringify(owner,null,2)+'\n'));}
 changes.set(path.join(target,'scripts/check-ui-package.mjs'),fs.readFileSync(path.join(root,'scripts/check-ui-package.mjs')));
 // Business retains only an integrity-checked source snapshot for existing tests.
 if(fs.existsSync(path.join(target,'packages/stvoo-ui'))){

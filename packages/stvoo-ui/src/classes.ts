@@ -56,3 +56,6 @@ export const nativeUI=Object.freeze({
   cardHeader:'flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 px-5 py-4',
   cardContent:'p-5'
 });
+
+// Replaced at package build time from the canonical platform wordmark asset.
+export const platformLogo: string = '__STVOO_PLATFORM_LOGO__';
