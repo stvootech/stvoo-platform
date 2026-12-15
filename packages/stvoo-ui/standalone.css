@@ -1,0 +1,785 @@
+.stvoo-ui *,.stvoo-ui ::before,.stvoo-ui ::after {
+    --tw-border-spacing-x: 0;
+    --tw-border-spacing-y: 0;
+    --tw-translate-x: 0;
+    --tw-translate-y: 0;
+    --tw-rotate: 0;
+    --tw-skew-x: 0;
+    --tw-skew-y: 0;
+    --tw-scale-x: 1;
+    --tw-scale-y: 1;
+    --tw-pan-x:  ;
+    --tw-pan-y:  ;
+    --tw-pinch-zoom:  ;
+    --tw-scroll-snap-strictness: proximity;
+    --tw-gradient-from-position:  ;
+    --tw-gradient-via-position:  ;
+    --tw-gradient-to-position:  ;
+    --tw-ordinal:  ;
+    --tw-slashed-zero:  ;
+    --tw-numeric-figure:  ;
+    --tw-numeric-spacing:  ;
+    --tw-numeric-fraction:  ;
+    --tw-ring-inset:  ;
+    --tw-ring-offset-width: 0px;
+    --tw-ring-offset-color: #fff;
+    --tw-ring-color: rgb(59 130 246 / 0.5);
+    --tw-ring-offset-shadow: 0 0 #0000;
+    --tw-ring-shadow: 0 0 #0000;
+    --tw-shadow: 0 0 #0000;
+    --tw-shadow-colored: 0 0 #0000;
+    --tw-blur:  ;
+    --tw-brightness:  ;
+    --tw-contrast:  ;
+    --tw-grayscale:  ;
+    --tw-hue-rotate:  ;
+    --tw-invert:  ;
+    --tw-saturate:  ;
+    --tw-sepia:  ;
+    --tw-drop-shadow:  ;
+    --tw-backdrop-blur:  ;
+    --tw-backdrop-brightness:  ;
+    --tw-backdrop-contrast:  ;
+    --tw-backdrop-grayscale:  ;
+    --tw-backdrop-hue-rotate:  ;
+    --tw-backdrop-invert:  ;
+    --tw-backdrop-opacity:  ;
+    --tw-backdrop-saturate:  ;
+    --tw-backdrop-sepia:  ;
+    --tw-contain-size:  ;
+    --tw-contain-layout:  ;
+    --tw-contain-paint:  ;
+    --tw-contain-style:  
+}
+.stvoo-ui ::backdrop {
+    --tw-border-spacing-x: 0;
+    --tw-border-spacing-y: 0;
+    --tw-translate-x: 0;
+    --tw-translate-y: 0;
+    --tw-rotate: 0;
+    --tw-skew-x: 0;
+    --tw-skew-y: 0;
+    --tw-scale-x: 1;
+    --tw-scale-y: 1;
+    --tw-pan-x:  ;
+    --tw-pan-y:  ;
+    --tw-pinch-zoom:  ;
+    --tw-scroll-snap-strictness: proximity;
+    --tw-gradient-from-position:  ;
+    --tw-gradient-via-position:  ;
+    --tw-gradient-to-position:  ;
+    --tw-ordinal:  ;
+    --tw-slashed-zero:  ;
+    --tw-numeric-figure:  ;
+    --tw-numeric-spacing:  ;
+    --tw-numeric-fraction:  ;
+    --tw-ring-inset:  ;
+    --tw-ring-offset-width: 0px;
+    --tw-ring-offset-color: #fff;
+    --tw-ring-color: rgb(59 130 246 / 0.5);
+    --tw-ring-offset-shadow: 0 0 #0000;
+    --tw-ring-shadow: 0 0 #0000;
+    --tw-shadow: 0 0 #0000;
+    --tw-shadow-colored: 0 0 #0000;
+    --tw-blur:  ;
+    --tw-brightness:  ;
+    --tw-contrast:  ;
+    --tw-grayscale:  ;
+    --tw-hue-rotate:  ;
+    --tw-invert:  ;
+    --tw-saturate:  ;
+    --tw-sepia:  ;
+    --tw-drop-shadow:  ;
+    --tw-backdrop-blur:  ;
+    --tw-backdrop-brightness:  ;
+    --tw-backdrop-contrast:  ;
+    --tw-backdrop-grayscale:  ;
+    --tw-backdrop-hue-rotate:  ;
+    --tw-backdrop-invert:  ;
+    --tw-backdrop-opacity:  ;
+    --tw-backdrop-saturate:  ;
+    --tw-backdrop-sepia:  ;
+    --tw-contain-size:  ;
+    --tw-contain-layout:  ;
+    --tw-contain-paint:  ;
+    --tw-contain-style:  
+}
+.stvoo-ui .fixed {
+    position: fixed
+}
+.stvoo-ui .absolute {
+    position: absolute
+}
+.stvoo-ui .relative {
+    position: relative
+}
+.stvoo-ui .inset-0 {
+    inset: 0px
+}
+.stvoo-ui .right-0 {
+    right: 0px
+}
+.stvoo-ui .top-12 {
+    top: 3rem
+}
+.stvoo-ui .z-50 {
+    z-index: 50
+}
+.stvoo-ui .m-0 {
+    margin: 0px
+}
+.stvoo-ui .mb-5 {
+    margin-bottom: 1.25rem
+}
+.stvoo-ui .ml-auto {
+    margin-left: auto
+}
+.stvoo-ui .mt-1 {
+    margin-top: 0.25rem
+}
+.stvoo-ui .mt-2 {
+    margin-top: 0.5rem
+}
+.stvoo-ui .block {
+    display: block
+}
+.stvoo-ui .\!flex {
+    display: flex !important
+}
+.stvoo-ui .flex {
+    display: flex
+}
+.stvoo-ui .inline-flex {
+    display: inline-flex
+}
+.stvoo-ui .grid {
+    display: grid
+}
+.stvoo-ui .hidden {
+    display: none
+}
+.stvoo-ui .h-10 {
+    height: 2.5rem
+}
+.stvoo-ui .h-11 {
+    height: 2.75rem
+}
+.stvoo-ui .h-4 {
+    height: 1rem
+}
+.stvoo-ui .h-5 {
+    height: 1.25rem
+}
+.stvoo-ui .h-8 {
+    height: 2rem
+}
+.stvoo-ui .h-9 {
+    height: 2.25rem
+}
+.stvoo-ui .h-\[100dvh\] {
+    height: 100dvh
+}
+.stvoo-ui .h-auto {
+    height: auto
+}
+.stvoo-ui .max-h-\[92dvh\] {
+    max-height: 92dvh
+}
+.stvoo-ui .min-h-0 {
+    min-height: 0px
+}
+.stvoo-ui .w-10 {
+    width: 2.5rem
+}
+.stvoo-ui .w-4 {
+    width: 1rem
+}
+.stvoo-ui .w-5 {
+    width: 1.25rem
+}
+.stvoo-ui .w-56 {
+    width: 14rem
+}
+.stvoo-ui .w-8 {
+    width: 2rem
+}
+.stvoo-ui .w-9 {
+    width: 2.25rem
+}
+.stvoo-ui .w-\[104px\] {
+    width: 104px
+}
+.stvoo-ui .w-full {
+    width: 100%
+}
+.stvoo-ui .min-w-0 {
+    min-width: 0px
+}
+.stvoo-ui .min-w-max {
+    min-width: max-content
+}
+.stvoo-ui .max-w-2xl {
+    max-width: 42rem
+}
+.stvoo-ui .max-w-48 {
+    max-width: 12rem
+}
+.stvoo-ui .max-w-\[calc\(100vw-1rem\)\] {
+    max-width: calc(100vw - 1rem)
+}
+.stvoo-ui .flex-1 {
+    flex: 1 1 0%
+}
+.stvoo-ui .shrink-0 {
+    flex-shrink: 0
+}
+.stvoo-ui .cursor-not-allowed {
+    cursor: not-allowed
+}
+.stvoo-ui .cursor-pointer {
+    cursor: pointer
+}
+.stvoo-ui .list-none {
+    list-style-type: none
+}
+.stvoo-ui .flex-col {
+    flex-direction: column
+}
+.stvoo-ui .flex-wrap {
+    flex-wrap: wrap
+}
+.stvoo-ui .place-items-end {
+    place-items: end
+}
+.stvoo-ui .place-items-center {
+    place-items: center
+}
+.stvoo-ui .items-start {
+    align-items: flex-start
+}
+.stvoo-ui .items-center {
+    align-items: center
+}
+.stvoo-ui .justify-center {
+    justify-content: center
+}
+.stvoo-ui .justify-between {
+    justify-content: space-between
+}
+.stvoo-ui .gap-1 {
+    gap: 0.25rem
+}
+.stvoo-ui .gap-2 {
+    gap: 0.5rem
+}
+.stvoo-ui .gap-3 {
+    gap: 0.75rem
+}
+.stvoo-ui .gap-4 {
+    gap: 1rem
+}
+.stvoo-ui .justify-self-center {
+    justify-self: center
+}
+.stvoo-ui .overflow-hidden {
+    overflow: hidden
+}
+.stvoo-ui .overflow-y-auto {
+    overflow-y: auto
+}
+.stvoo-ui .overscroll-contain {
+    overscroll-behavior: contain
+}
+.stvoo-ui .truncate {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap
+}
+.stvoo-ui .whitespace-nowrap {
+    white-space: nowrap
+}
+.stvoo-ui .rounded {
+    border-radius: 0.25rem
+}
+.stvoo-ui .rounded-full {
+    border-radius: 9999px
+}
+.stvoo-ui .rounded-lg {
+    border-radius: 0.5rem
+}
+.stvoo-ui .rounded-xl {
+    border-radius: 0.75rem
+}
+.stvoo-ui .rounded-t-2xl {
+    border-top-left-radius: 1rem;
+    border-top-right-radius: 1rem
+}
+.stvoo-ui .border {
+    border-width: 1px
+}
+.stvoo-ui .border-b {
+    border-bottom-width: 1px
+}
+.stvoo-ui .border-t {
+    border-top-width: 1px
+}
+.stvoo-ui .border-blue-300 {
+    --tw-border-opacity: 1;
+    border-color: rgb(147 197 253 / var(--tw-border-opacity, 1))
+}
+.stvoo-ui .border-slate-100 {
+    --tw-border-opacity: 1;
+    border-color: rgb(241 245 249 / var(--tw-border-opacity, 1))
+}
+.stvoo-ui .border-slate-200 {
+    --tw-border-opacity: 1;
+    border-color: rgb(226 232 240 / var(--tw-border-opacity, 1))
+}
+.stvoo-ui .border-slate-300 {
+    --tw-border-opacity: 1;
+    border-color: rgb(203 213 225 / var(--tw-border-opacity, 1))
+}
+.stvoo-ui .bg-amber-50 {
+    --tw-bg-opacity: 1;
+    background-color: rgb(255 251 235 / var(--tw-bg-opacity, 1))
+}
+.stvoo-ui .bg-blue-50 {
+    --tw-bg-opacity: 1;
+    background-color: rgb(239 246 255 / var(--tw-bg-opacity, 1))
+}
+.stvoo-ui .bg-brand-50 {
+    --tw-bg-opacity: 1;
+    background-color: rgb(238 244 255 / var(--tw-bg-opacity, 1))
+}
+.stvoo-ui .bg-brand-500 {
+    --tw-bg-opacity: 1;
+    background-color: rgb(30 94 255 / var(--tw-bg-opacity, 1))
+}
+.stvoo-ui .bg-cyan-50 {
+    --tw-bg-opacity: 1;
+    background-color: rgb(236 254 255 / var(--tw-bg-opacity, 1))
+}
+.stvoo-ui .bg-emerald-50 {
+    --tw-bg-opacity: 1;
+    background-color: rgb(236 253 245 / var(--tw-bg-opacity, 1))
+}
+.stvoo-ui .bg-fuchsia-50 {
+    --tw-bg-opacity: 1;
+    background-color: rgb(253 244 255 / var(--tw-bg-opacity, 1))
+}
+.stvoo-ui .bg-indigo-50 {
+    --tw-bg-opacity: 1;
+    background-color: rgb(238 242 255 / var(--tw-bg-opacity, 1))
+}
+.stvoo-ui .bg-red-50 {
+    --tw-bg-opacity: 1;
+    background-color: rgb(254 242 242 / var(--tw-bg-opacity, 1))
+}
+.stvoo-ui .bg-red-600 {
+    --tw-bg-opacity: 1;
+    background-color: rgb(220 38 38 / var(--tw-bg-opacity, 1))
+}
+.stvoo-ui .bg-rose-50 {
+    --tw-bg-opacity: 1;
+    background-color: rgb(255 241 242 / var(--tw-bg-opacity, 1))
+}
+.stvoo-ui .bg-slate-100 {
+    --tw-bg-opacity: 1;
+    background-color: rgb(241 245 249 / var(--tw-bg-opacity, 1))
+}
+.stvoo-ui .bg-slate-50 {
+    --tw-bg-opacity: 1;
+    background-color: rgb(248 250 252 / var(--tw-bg-opacity, 1))
+}
+.stvoo-ui .bg-slate-950\/30 {
+    background-color: rgb(2 6 23 / 0.3)
+}
+.stvoo-ui .bg-white {
+    --tw-bg-opacity: 1;
+    background-color: rgb(255 255 255 / var(--tw-bg-opacity, 1))
+}
+.stvoo-ui .p-0 {
+    padding: 0px
+}
+.stvoo-ui .p-1 {
+    padding: 0.25rem
+}
+.stvoo-ui .p-1\.5 {
+    padding: 0.375rem
+}
+.stvoo-ui .p-4 {
+    padding: 1rem
+}
+.stvoo-ui .p-5 {
+    padding: 1.25rem
+}
+.stvoo-ui .px-2\.5 {
+    padding-left: 0.625rem;
+    padding-right: 0.625rem
+}
+.stvoo-ui .px-3 {
+    padding-left: 0.75rem;
+    padding-right: 0.75rem
+}
+.stvoo-ui .px-4 {
+    padding-left: 1rem;
+    padding-right: 1rem
+}
+.stvoo-ui .px-5 {
+    padding-left: 1.25rem;
+    padding-right: 1.25rem
+}
+.stvoo-ui .py-1 {
+    padding-top: 0.25rem;
+    padding-bottom: 0.25rem
+}
+.stvoo-ui .py-2 {
+    padding-top: 0.5rem;
+    padding-bottom: 0.5rem
+}
+.stvoo-ui .py-2\.5 {
+    padding-top: 0.625rem;
+    padding-bottom: 0.625rem
+}
+.stvoo-ui .py-4 {
+    padding-top: 1rem;
+    padding-bottom: 1rem
+}
+.stvoo-ui .py-6 {
+    padding-top: 1.5rem;
+    padding-bottom: 1.5rem
+}
+.stvoo-ui .pb-0 {
+    padding-bottom: 0px
+}
+.stvoo-ui .pl-1 {
+    padding-left: 0.25rem
+}
+.stvoo-ui .pl-9 {
+    padding-left: 2.25rem
+}
+.stvoo-ui .pr-3 {
+    padding-right: 0.75rem
+}
+.stvoo-ui .pt-5 {
+    padding-top: 1.25rem
+}
+.stvoo-ui .text-left {
+    text-align: left
+}
+.stvoo-ui .text-center {
+    text-align: center
+}
+.stvoo-ui .text-2xl {
+    font-size: 1.5rem;
+    line-height: 2rem
+}
+.stvoo-ui .text-lg {
+    font-size: 1.125rem;
+    line-height: 1.75rem
+}
+.stvoo-ui .text-sm {
+    font-size: 0.875rem;
+    line-height: 1.25rem
+}
+.stvoo-ui .text-xs {
+    font-size: 0.75rem;
+    line-height: 1rem
+}
+.stvoo-ui .font-bold {
+    font-weight: 700
+}
+.stvoo-ui .font-medium {
+    font-weight: 500
+}
+.stvoo-ui .font-normal {
+    font-weight: 400
+}
+.stvoo-ui .font-semibold {
+    font-weight: 600
+}
+.stvoo-ui .uppercase {
+    text-transform: uppercase
+}
+.stvoo-ui .leading-4 {
+    line-height: 1rem
+}
+.stvoo-ui .leading-6 {
+    line-height: 1.5rem
+}
+.stvoo-ui .tracking-\[0\.16em\] {
+    letter-spacing: 0.16em
+}
+.stvoo-ui .tracking-normal {
+    letter-spacing: 0em
+}
+.stvoo-ui .text-amber-700 {
+    --tw-text-opacity: 1;
+    color: rgb(180 83 9 / var(--tw-text-opacity, 1))
+}
+.stvoo-ui .text-blue-800 {
+    --tw-text-opacity: 1;
+    color: rgb(30 64 175 / var(--tw-text-opacity, 1))
+}
+.stvoo-ui .text-brand-600 {
+    --tw-text-opacity: 1;
+    color: rgb(23 74 230 / var(--tw-text-opacity, 1))
+}
+.stvoo-ui .text-brand-700 {
+    --tw-text-opacity: 1;
+    color: rgb(20 59 184 / var(--tw-text-opacity, 1))
+}
+.stvoo-ui .text-cyan-700 {
+    --tw-text-opacity: 1;
+    color: rgb(14 116 144 / var(--tw-text-opacity, 1))
+}
+.stvoo-ui .text-emerald-700 {
+    --tw-text-opacity: 1;
+    color: rgb(4 120 87 / var(--tw-text-opacity, 1))
+}
+.stvoo-ui .text-fuchsia-700 {
+    --tw-text-opacity: 1;
+    color: rgb(162 28 175 / var(--tw-text-opacity, 1))
+}
+.stvoo-ui .text-indigo-700 {
+    --tw-text-opacity: 1;
+    color: rgb(67 56 202 / var(--tw-text-opacity, 1))
+}
+.stvoo-ui .text-red-700 {
+    --tw-text-opacity: 1;
+    color: rgb(185 28 28 / var(--tw-text-opacity, 1))
+}
+.stvoo-ui .text-rose-700 {
+    --tw-text-opacity: 1;
+    color: rgb(190 18 60 / var(--tw-text-opacity, 1))
+}
+.stvoo-ui .text-slate-400 {
+    --tw-text-opacity: 1;
+    color: rgb(148 163 184 / var(--tw-text-opacity, 1))
+}
+.stvoo-ui .text-slate-500 {
+    --tw-text-opacity: 1;
+    color: rgb(100 116 139 / var(--tw-text-opacity, 1))
+}
+.stvoo-ui .text-slate-600 {
+    --tw-text-opacity: 1;
+    color: rgb(71 85 105 / var(--tw-text-opacity, 1))
+}
+.stvoo-ui .text-slate-700 {
+    --tw-text-opacity: 1;
+    color: rgb(51 65 85 / var(--tw-text-opacity, 1))
+}
+.stvoo-ui .text-slate-800 {
+    --tw-text-opacity: 1;
+    color: rgb(30 41 59 / var(--tw-text-opacity, 1))
+}
+.stvoo-ui .text-slate-900 {
+    --tw-text-opacity: 1;
+    color: rgb(15 23 42 / var(--tw-text-opacity, 1))
+}
+.stvoo-ui .text-slate-950 {
+    --tw-text-opacity: 1;
+    color: rgb(2 6 23 / var(--tw-text-opacity, 1))
+}
+.stvoo-ui .text-white {
+    --tw-text-opacity: 1;
+    color: rgb(255 255 255 / var(--tw-text-opacity, 1))
+}
+.stvoo-ui .accent-brand-600 {
+    accent-color: #174AE6
+}
+.stvoo-ui .opacity-60 {
+    opacity: 0.6
+}
+.stvoo-ui .shadow-sm {
+    --tw-shadow: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+    --tw-shadow-colored: 0 1px 2px 0 var(--tw-shadow-color);
+    box-shadow: var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)
+}
+.stvoo-ui .shadow-soft {
+    --tw-shadow: 0 8px 22px rgba(15, 23, 42, 0.06);
+    --tw-shadow-colored: 0 8px 22px var(--tw-shadow-color);
+    box-shadow: var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)
+}
+.stvoo-ui .ring-1 {
+    --tw-ring-offset-shadow: var(--tw-ring-inset) 0 0 0 var(--tw-ring-offset-width) var(--tw-ring-offset-color);
+    --tw-ring-shadow: var(--tw-ring-inset) 0 0 0 calc(1px + var(--tw-ring-offset-width)) var(--tw-ring-color);
+    box-shadow: var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow, 0 0 #0000)
+}
+.stvoo-ui .ring-amber-100 {
+    --tw-ring-opacity: 1;
+    --tw-ring-color: rgb(254 243 199 / var(--tw-ring-opacity, 1))
+}
+.stvoo-ui .ring-brand-100 {
+    --tw-ring-opacity: 1;
+    --tw-ring-color: rgb(220 232 255 / var(--tw-ring-opacity, 1))
+}
+.stvoo-ui .ring-cyan-100 {
+    --tw-ring-opacity: 1;
+    --tw-ring-color: rgb(207 250 254 / var(--tw-ring-opacity, 1))
+}
+.stvoo-ui .ring-emerald-100 {
+    --tw-ring-opacity: 1;
+    --tw-ring-color: rgb(209 250 229 / var(--tw-ring-opacity, 1))
+}
+.stvoo-ui .ring-fuchsia-100 {
+    --tw-ring-opacity: 1;
+    --tw-ring-color: rgb(250 232 255 / var(--tw-ring-opacity, 1))
+}
+.stvoo-ui .ring-indigo-100 {
+    --tw-ring-opacity: 1;
+    --tw-ring-color: rgb(224 231 255 / var(--tw-ring-opacity, 1))
+}
+.stvoo-ui .ring-red-100 {
+    --tw-ring-opacity: 1;
+    --tw-ring-color: rgb(254 226 226 / var(--tw-ring-opacity, 1))
+}
+.stvoo-ui .ring-rose-100 {
+    --tw-ring-opacity: 1;
+    --tw-ring-color: rgb(255 228 230 / var(--tw-ring-opacity, 1))
+}
+.stvoo-ui .ring-slate-200 {
+    --tw-ring-opacity: 1;
+    --tw-ring-color: rgb(226 232 240 / var(--tw-ring-opacity, 1))
+}
+.stvoo-ui .filter {
+    filter: var(--tw-blur) var(--tw-brightness) var(--tw-contrast) var(--tw-grayscale) var(--tw-hue-rotate) var(--tw-invert) var(--tw-saturate) var(--tw-sepia) var(--tw-drop-shadow)
+}
+.stvoo-ui .backdrop-blur-sm {
+    --tw-backdrop-blur: blur(4px);
+    -webkit-backdrop-filter: var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia);
+    backdrop-filter: var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia)
+}
+.stvoo-ui .transition {
+    transition-property: color, background-color, border-color, text-decoration-color, fill, stroke, opacity, box-shadow, transform, filter, backdrop-filter;
+    transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+    transition-duration: 150ms
+}
+.stvoo-ui .duration-200 {
+    transition-duration: 200ms
+}
+.stvoo-ui .placeholder\:text-slate-400::placeholder {
+    --tw-text-opacity: 1;
+    color: rgb(148 163 184 / var(--tw-text-opacity, 1))
+}
+.stvoo-ui .hover\:border-slate-300:hover {
+    --tw-border-opacity: 1;
+    border-color: rgb(203 213 225 / var(--tw-border-opacity, 1))
+}
+.stvoo-ui .hover\:bg-brand-600:hover {
+    --tw-bg-opacity: 1;
+    background-color: rgb(23 74 230 / var(--tw-bg-opacity, 1))
+}
+.stvoo-ui .hover\:bg-red-50:hover {
+    --tw-bg-opacity: 1;
+    background-color: rgb(254 242 242 / var(--tw-bg-opacity, 1))
+}
+.stvoo-ui .hover\:bg-red-700:hover {
+    --tw-bg-opacity: 1;
+    background-color: rgb(185 28 28 / var(--tw-bg-opacity, 1))
+}
+.stvoo-ui .hover\:bg-slate-100:hover {
+    --tw-bg-opacity: 1;
+    background-color: rgb(241 245 249 / var(--tw-bg-opacity, 1))
+}
+.stvoo-ui .hover\:bg-slate-50:hover {
+    --tw-bg-opacity: 1;
+    background-color: rgb(248 250 252 / var(--tw-bg-opacity, 1))
+}
+.stvoo-ui .hover\:text-brand-700:hover {
+    --tw-text-opacity: 1;
+    color: rgb(20 59 184 / var(--tw-text-opacity, 1))
+}
+.stvoo-ui .hover\:text-slate-950:hover {
+    --tw-text-opacity: 1;
+    color: rgb(2 6 23 / var(--tw-text-opacity, 1))
+}
+.stvoo-ui .focus\:ring-brand-500:focus {
+    --tw-ring-opacity: 1;
+    --tw-ring-color: rgb(30 94 255 / var(--tw-ring-opacity, 1))
+}
+.stvoo-ui .disabled\:cursor-not-allowed:disabled {
+    cursor: not-allowed
+}
+.stvoo-ui .disabled\:opacity-60:disabled {
+    opacity: 0.6
+}
+.stvoo-ui :is(.group[open] .group-open\:rotate-180) {
+    --tw-rotate: 180deg;
+    transform: translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))
+}
+@media (min-width: 640px) {
+    .stvoo-ui .sm\:block {
+        display: block
+    }
+    .stvoo-ui .sm\:inline {
+        display: inline
+    }
+    .stvoo-ui .sm\:inline-flex {
+        display: inline-flex
+    }
+    .stvoo-ui .sm\:hidden {
+        display: none
+    }
+    .stvoo-ui .sm\:w-32 {
+        width: 8rem
+    }
+    .stvoo-ui .sm\:max-w-4xl {
+        max-width: 56rem
+    }
+    .stvoo-ui .sm\:max-w-md {
+        max-width: 28rem
+    }
+    .stvoo-ui .sm\:max-w-sm {
+        max-width: 24rem
+    }
+    .stvoo-ui .sm\:max-w-xl {
+        max-width: 36rem
+    }
+    .stvoo-ui .sm\:flex-row {
+        flex-direction: row
+    }
+    .stvoo-ui .sm\:place-items-center {
+        place-items: center
+    }
+    .stvoo-ui .sm\:items-end {
+        align-items: flex-end
+    }
+    .stvoo-ui .sm\:justify-between {
+        justify-content: space-between
+    }
+    .stvoo-ui .sm\:rounded-2xl {
+        border-radius: 1rem
+    }
+    .stvoo-ui .sm\:p-4 {
+        padding: 1rem
+    }
+    .stvoo-ui .sm\:p-6 {
+        padding: 1.5rem
+    }
+    .stvoo-ui .sm\:px-6 {
+        padding-left: 1.5rem;
+        padding-right: 1.5rem
+    }
+    .stvoo-ui .sm\:py-1 {
+        padding-top: 0.25rem;
+        padding-bottom: 0.25rem
+    }
+    .stvoo-ui .sm\:pl-1 {
+        padding-left: 0.25rem
+    }
+    .stvoo-ui .sm\:pr-3 {
+        padding-right: 0.75rem
+    }
+    .stvoo-ui .sm\:pt-6 {
+        padding-top: 1.5rem
+    }
+    .stvoo-ui .sm\:text-3xl {
+        font-size: 1.875rem;
+        line-height: 2.25rem
+    }
+}
+.stvoo-ui .\[\&\:\:-webkit-details-marker\]\:hidden::-webkit-details-marker {
+    display: none
+}
+.stvoo-ui .focus-ring:focus-visible { outline: 2px solid var(--stvoo-focus-color, #1e5eff); outline-offset: 2px; }

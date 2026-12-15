@@ -1,0 +1,20 @@
+{
+  "name": "@stvoo/access",
+  "version": "0.1.1",
+  "private": true,
+  "type": "module",
+  "description": "Shared customer account authority, service protocol and login forms; independent of administrator authentication.",
+  "files": [
+    "*.mjs",
+    "*.mts",
+    "ui",
+    "*.json"
+  ],
+  "exports": {
+    "./protocol": {
+      "types": "./protocol.d.mts",
+      "import": "./protocol.mjs"
+    },
+    "./package.json": "./package.json"
+  }
+}

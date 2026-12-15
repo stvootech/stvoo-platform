@@ -1,0 +1,8 @@
+{
+  "name": "@stvoo/access",
+  "version": "0.1.1",
+  "archive": "vendor/stvoo-access-0.1.1.tgz",
+  "sha256": "f5049a5a606c179980040579a134fc5b94dca50470296666cc24db338d303afa",
+  "manifestSha256": "25f046d46a8b76745ba118a9a6842e46a0b1990a1ab35514cbfbcfedc34e016e",
+  "sourceSha256": "d287f000f5a6f03d67e6220d0f69bb8dd67f42fc42be16a2469d1154e1b5bb32"
+}

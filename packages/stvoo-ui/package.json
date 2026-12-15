@@ -1,0 +1,109 @@
+{
+  "name": "@stvoo/ui",
+  "version": "0.1.9",
+  "description": "Shared Stvoo design foundations and application-independent UI primitives",
+  "private": true,
+  "type": "commonjs",
+  "files": [
+    "dist",
+    "styles.css",
+    "auth.css",
+    "tailwind-preset.cjs",
+    "tailwind-preset.d.cts",
+    "content.cjs",
+    "content.d.cts",
+    "postcss.cjs",
+    "postcss.d.cts",
+    "ui-manifest.json",
+    "README.md",
+    "standalone.css"
+  ],
+  "exports": {
+    "./account-menu-html": {
+      "types": "./dist/account-menu-html.d.ts",
+      "default": "./dist/account-menu-html.js"
+    },
+    "./account-menu": {
+      "types": "./dist/account-menu.d.ts",
+      "default": "./dist/account-menu.js"
+    },
+    "./page-header": {
+      "types": "./dist/page-header.d.ts",
+      "default": "./dist/page-header.js"
+    },
+    "./workspace-overview": {
+      "types": "./dist/workspace-overview.d.ts",
+      "default": "./dist/workspace-overview.js"
+    },
+    "./button": {
+      "types": "./dist/button.d.ts",
+      "default": "./dist/button.js"
+    },
+    "./input": {
+      "types": "./dist/input.d.ts",
+      "default": "./dist/input.js"
+    },
+    "./card": {
+      "types": "./dist/card.d.ts",
+      "default": "./dist/card.js"
+    },
+    "./badge": {
+      "types": "./dist/badge.d.ts",
+      "default": "./dist/badge.js"
+    },
+    "./classes": {
+      "types": "./dist/classes.d.ts",
+      "default": "./dist/classes.js"
+    },
+    "./modal": {
+      "types": "./dist/modal.d.ts",
+      "default": "./dist/modal.js"
+    },
+    "./cn": {
+      "types": "./dist/cn.d.ts",
+      "default": "./dist/cn.js"
+    },
+    "./styles.css": "./styles.css",
+    "./auth.css": "./auth.css",
+    "./tailwind-preset": {
+      "types": "./tailwind-preset.d.cts",
+      "default": "./tailwind-preset.cjs"
+    },
+    "./content": {
+      "types": "./content.d.cts",
+      "default": "./content.cjs"
+    },
+    "./postcss": {
+      "types": "./postcss.d.cts",
+      "default": "./postcss.cjs"
+    },
+    "./ui-manifest.json": "./ui-manifest.json",
+    "./package.json": "./package.json",
+    "./checkbox-field": {
+      "types": "./dist/checkbox-field.d.ts",
+      "default": "./dist/checkbox-field.js"
+    },
+    "./form-modal": {
+      "types": "./dist/form-modal.d.ts",
+      "default": "./dist/form-modal.js"
+    },
+    "./standalone.css": "./standalone.css"
+  },
+  "dependencies": {
+    "clsx": "2.1.1",
+    "tailwind-merge": "2.6.1"
+  },
+  "peerDependencies": {
+    "react": ">=18 <20",
+    "tailwindcss": "^3.4.17",
+    "react-dom": ">=18 <20"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "peerDependenciesMeta": {
+    "tailwindcss": {
+      "optional": true
+    }
+  }
+}

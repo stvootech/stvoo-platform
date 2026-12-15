@@ -1,0 +1,6 @@
+node_modules/
+.tmp/
+packages/stvoo-ui/dist/
+packages/stvoo-ui/ui-manifest.json
+*.log
+.env*

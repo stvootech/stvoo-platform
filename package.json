@@ -1,0 +1,34 @@
+{
+  "name": "stvoo-platform",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "ui:build": "node scripts/build-ui-package.mjs",
+    "ui:release": "node scripts/build-standalone-css.mjs && node scripts/prepare-ui-release.mjs",
+    "ui:check": "node scripts/check-ui-package.mjs",
+    "ui:sync": "node scripts/sync-ui-release.mjs",
+    "access:release": "node scripts/release-access.mjs",
+    "access:sync": "node scripts/sync-access-package.mjs",
+    "test": "node --test tests/*.mjs"
+  },
+  "dependencies": {
+    "@stvoo/ui": "file:vendor/stvoo-ui-0.1.9.tgz",
+    "clsx": "2.1.1",
+    "react": "18.3.1",
+    "react-dom": "18.3.1",
+    "tailwind-merge": "2.6.1"
+  },
+  "devDependencies": {
+    "@types/node": "22.19.0",
+    "@types/react": "19.2.15",
+    "@types/react-dom": "19.2.3",
+    "autoprefixer": "10.5.0",
+    "postcss": "8.5.26",
+    "tailwindcss": "3.4.19",
+    "typescript": "5.9.3"
+  }
+}
