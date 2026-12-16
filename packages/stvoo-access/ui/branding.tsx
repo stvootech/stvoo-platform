@@ -10,6 +10,6 @@ export function BrandLogo({branding,compact=false,showSubtitle=false,className='
 }
 
 /** Shared attribution, including its destination and explicit image dimensions. */
-export function PoweredByFooter({className=''}:{className?:string}={}) {
- return <footer className={`site-footer flex items-center justify-center text-[10px] leading-[1.8] text-[#7b879a] ${className}`}><a href="https://stvoo.com" target="_blank" rel="noopener noreferrer" aria-label="Powered by Stvoo" className="inline-flex items-center gap-[6px]"><span>Powered by</span><img src="/stvoo-wordmark.svg" alt="Stvoo" width={64} height={14} className="block h-[14px] w-auto"/></a></footer>;
+export function PoweredByFooter({className='',useLogoMark=false}:{className?:string;useLogoMark?:boolean}={}) {
+ return <footer className={`site-footer flex items-center justify-center text-[10px] leading-[1.8] text-[#7b879a] ${className}`}><a href="https://stvoo.com" target="_blank" rel="noopener noreferrer" aria-label="Powered by Stvoo" className="inline-flex items-center gap-[6px]"><span>Powered by</span>{useLogoMark ? <><img src={DEFAULT_LOGO_DATA_URL} alt="" width={14} height={14}/><strong>stvoo</strong></> : <img src="/stvoo-wordmark.svg" alt="Stvoo" width={64} height={14} className="block h-[14px] w-auto"/>}</a></footer>;
 }

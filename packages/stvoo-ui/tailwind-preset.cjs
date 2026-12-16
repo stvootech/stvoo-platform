@@ -22,12 +22,7 @@ module.exports = {
         "card": "0 1px 2px rgba(15, 23, 42, 0.035), 0 6px 18px rgba(15, 23, 42, 0.04)"
       },
       "fontFamily": {
-        "sans": [
-          "var(--font-inter)",
-          "Inter",
-          "system-ui",
-          "sans-serif"
-        ]
+        "sans": ["var(--stvoo-font-sans)"]
       }
     }
   },

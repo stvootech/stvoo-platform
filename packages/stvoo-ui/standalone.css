@@ -7,18 +7,25 @@
   .stvoo-ui .surface { border-radius: 0.75rem; border-width: 1px; border-color: rgb(226 232 240 / 0.8); --tw-bg-opacity: 1; background-color: rgb(255 255 255 / var(--tw-bg-opacity, 1)); --tw-shadow: 0 1px 2px rgba(15, 23, 42, 0.035), 0 6px 18px rgba(15, 23, 42, 0.04); --tw-shadow-colored: 0 1px 2px var(--tw-shadow-color), 0 6px 18px var(--tw-shadow-color); box-shadow: var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow); }
 
   .stvoo-ui .focus-ring:focus-visible { outline: 2px solid transparent; outline-offset: 2px; --tw-ring-offset-shadow: var(--tw-ring-inset) 0 0 0 var(--tw-ring-offset-width) var(--tw-ring-offset-color); --tw-ring-shadow: var(--tw-ring-inset) 0 0 0 calc(2px + var(--tw-ring-offset-width)) var(--tw-ring-color); box-shadow: var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow, 0 0 #0000); --tw-ring-opacity: 1; --tw-ring-color: rgb(30 94 255 / var(--tw-ring-opacity, 1)); --tw-ring-offset-width: 2px; }
+.stvoo-ui .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border-width: 0; }
+.stvoo-ui .pointer-events-none { pointer-events: none; }
 .stvoo-ui .fixed { position: fixed; }
 .stvoo-ui .absolute { position: absolute; }
 .stvoo-ui .relative { position: relative; }
 .stvoo-ui .inset-0 { inset: 0px; }
+.stvoo-ui .left-3 { left: 0.75rem; }
 .stvoo-ui .right-0 { right: 0px; }
+.stvoo-ui .right-2 { right: 0.5rem; }
+.stvoo-ui .top-1\/2 { top: 50%; }
 .stvoo-ui .top-12 { top: 3rem; }
 .stvoo-ui .z-50 { z-index: 50; }
 .stvoo-ui .m-0 { margin: 0px; }
 .stvoo-ui .mb-5 { margin-bottom: 1.25rem; }
 .stvoo-ui .ml-auto { margin-left: auto; }
+.stvoo-ui .mr-2 { margin-right: 0.5rem; }
 .stvoo-ui .mt-1 { margin-top: 0.25rem; }
 .stvoo-ui .mt-2 { margin-top: 0.5rem; }
+.stvoo-ui .mt-8 { margin-top: 2rem; }
 .stvoo-ui .block { display: block; }
 .stvoo-ui .\!flex { display: flex !important; }
 .stvoo-ui .flex { display: flex; }
@@ -32,6 +39,7 @@
 .stvoo-ui .h-8 { height: 2rem; }
 .stvoo-ui .h-9 { height: 2.25rem; }
 .stvoo-ui .h-\[100dvh\] { height: 100dvh; }
+.stvoo-ui .h-\[14px\] { height: 14px; }
 .stvoo-ui .h-auto { height: auto; }
 .stvoo-ui .max-h-\[92dvh\] { max-height: 92dvh; }
 .stvoo-ui .min-h-0 { min-height: 0px; }
@@ -42,6 +50,7 @@
 .stvoo-ui .w-8 { width: 2rem; }
 .stvoo-ui .w-9 { width: 2.25rem; }
 .stvoo-ui .w-\[104px\] { width: 104px; }
+.stvoo-ui .w-auto { width: auto; }
 .stvoo-ui .w-full { width: 100%; }
 .stvoo-ui .min-w-0 { min-width: 0px; }
 .stvoo-ui .min-w-max { min-width: max-content; }
@@ -50,6 +59,10 @@
 .stvoo-ui .max-w-\[calc\(100vw-1rem\)\] { max-width: calc(100vw - 1rem); }
 .stvoo-ui .flex-1 { flex: 1 1 0%; }
 .stvoo-ui .shrink-0 { flex-shrink: 0; }
+.stvoo-ui .-translate-y-1\/2 { --tw-translate-y: -50%; transform: translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y)); }
+@keyframes spin {
+ to { transform: rotate(360deg); } }
+.stvoo-ui .animate-spin { animation: spin 1s linear infinite; }
 .stvoo-ui .cursor-not-allowed { cursor: not-allowed; }
 .stvoo-ui .cursor-pointer { cursor: pointer; }
 .stvoo-ui .list-none { list-style-type: none; }
@@ -65,6 +78,11 @@
 .stvoo-ui .gap-2 { gap: 0.5rem; }
 .stvoo-ui .gap-3 { gap: 0.75rem; }
 .stvoo-ui .gap-4 { gap: 1rem; }
+.stvoo-ui .gap-\[6px\] { gap: 6px; }
+.stvoo-ui :is(.space-y-2 > :not([hidden]) ~ :not([hidden])) { --tw-space-y-reverse: 0; margin-top: calc(0.5rem * calc(1 - var(--tw-space-y-reverse))); margin-bottom: calc(0.5rem * var(--tw-space-y-reverse)); }
+.stvoo-ui :is(.space-y-3 > :not([hidden]) ~ :not([hidden])) { --tw-space-y-reverse: 0; margin-top: calc(0.75rem * calc(1 - var(--tw-space-y-reverse))); margin-bottom: calc(0.75rem * var(--tw-space-y-reverse)); }
+.stvoo-ui :is(.space-y-4 > :not([hidden]) ~ :not([hidden])) { --tw-space-y-reverse: 0; margin-top: calc(1rem * calc(1 - var(--tw-space-y-reverse))); margin-bottom: calc(1rem * var(--tw-space-y-reverse)); }
+.stvoo-ui :is(.space-y-5 > :not([hidden]) ~ :not([hidden])) { --tw-space-y-reverse: 0; margin-top: calc(1.25rem * calc(1 - var(--tw-space-y-reverse))); margin-bottom: calc(1.25rem * var(--tw-space-y-reverse)); }
 .stvoo-ui .justify-self-center { justify-self: center; }
 .stvoo-ui .overflow-hidden { overflow: hidden; }
 .stvoo-ui .overflow-y-auto { overflow-y: auto; }
@@ -74,12 +92,15 @@
 .stvoo-ui .rounded { border-radius: 0.25rem; }
 .stvoo-ui .rounded-full { border-radius: 9999px; }
 .stvoo-ui .rounded-lg { border-radius: 0.5rem; }
+.stvoo-ui .rounded-md { border-radius: 0.375rem; }
 .stvoo-ui .rounded-xl { border-radius: 0.75rem; }
 .stvoo-ui .rounded-t-2xl { border-top-left-radius: 1rem; border-top-right-radius: 1rem; }
 .stvoo-ui .border { border-width: 1px; }
 .stvoo-ui .border-b { border-bottom-width: 1px; }
 .stvoo-ui .border-t { border-top-width: 1px; }
 .stvoo-ui .border-blue-300 { --tw-border-opacity: 1; border-color: rgb(147 197 253 / var(--tw-border-opacity, 1)); }
+.stvoo-ui .border-brand-100 { --tw-border-opacity: 1; border-color: rgb(220 232 255 / var(--tw-border-opacity, 1)); }
+.stvoo-ui .border-red-100 { --tw-border-opacity: 1; border-color: rgb(254 226 226 / var(--tw-border-opacity, 1)); }
 .stvoo-ui .border-slate-100 { --tw-border-opacity: 1; border-color: rgb(241 245 249 / var(--tw-border-opacity, 1)); }
 .stvoo-ui .border-slate-200 { --tw-border-opacity: 1; border-color: rgb(226 232 240 / var(--tw-border-opacity, 1)); }
 .stvoo-ui .border-slate-300 { --tw-border-opacity: 1; border-color: rgb(203 213 225 / var(--tw-border-opacity, 1)); }
@@ -98,11 +119,13 @@
 .stvoo-ui .bg-slate-50 { --tw-bg-opacity: 1; background-color: rgb(248 250 252 / var(--tw-bg-opacity, 1)); }
 .stvoo-ui .bg-slate-950\/30 { background-color: rgb(2 6 23 / 0.3); }
 .stvoo-ui .bg-white { --tw-bg-opacity: 1; background-color: rgb(255 255 255 / var(--tw-bg-opacity, 1)); }
+.stvoo-ui .object-contain { object-fit: contain; }
 .stvoo-ui .p-0 { padding: 0px; }
 .stvoo-ui .p-1 { padding: 0.25rem; }
 .stvoo-ui .p-1\.5 { padding: 0.375rem; }
 .stvoo-ui .p-4 { padding: 1rem; }
 .stvoo-ui .p-5 { padding: 1.25rem; }
+.stvoo-ui .px-10 { padding-left: 2.5rem; padding-right: 2.5rem; }
 .stvoo-ui .px-2\.5 { padding-left: 0.625rem; padding-right: 0.625rem; }
 .stvoo-ui .px-3 { padding-left: 0.75rem; padding-right: 0.75rem; }
 .stvoo-ui .px-4 { padding-left: 1rem; padding-right: 1rem; }
@@ -114,12 +137,17 @@
 .stvoo-ui .py-6 { padding-top: 1.5rem; padding-bottom: 1.5rem; }
 .stvoo-ui .pb-0 { padding-bottom: 0px; }
 .stvoo-ui .pl-1 { padding-left: 0.25rem; }
+.stvoo-ui .pl-10 { padding-left: 2.5rem; }
 .stvoo-ui .pl-9 { padding-left: 2.25rem; }
+.stvoo-ui .pr-10 { padding-right: 2.5rem; }
+.stvoo-ui .pr-24 { padding-right: 6rem; }
 .stvoo-ui .pr-3 { padding-right: 0.75rem; }
 .stvoo-ui .pt-5 { padding-top: 1.25rem; }
 .stvoo-ui .text-left { text-align: left; }
 .stvoo-ui .text-center { text-align: center; }
 .stvoo-ui .text-2xl { font-size: 1.5rem; line-height: 2rem; }
+.stvoo-ui .text-\[10px\] { font-size: 10px; }
+.stvoo-ui .text-\[11px\] { font-size: 11px; }
 .stvoo-ui .text-lg { font-size: 1.125rem; line-height: 1.75rem; }
 .stvoo-ui .text-sm { font-size: 0.875rem; line-height: 1.25rem; }
 .stvoo-ui .text-xs { font-size: 0.75rem; line-height: 1rem; }
@@ -130,8 +158,13 @@
 .stvoo-ui .uppercase { text-transform: uppercase; }
 .stvoo-ui .leading-4 { line-height: 1rem; }
 .stvoo-ui .leading-6 { line-height: 1.5rem; }
+.stvoo-ui .leading-\[1\.8\] { line-height: 1.8; }
+.stvoo-ui .leading-tight { line-height: 1.25; }
 .stvoo-ui .tracking-\[0\.16em\] { letter-spacing: 0.16em; }
+.stvoo-ui .tracking-\[0\.18em\] { letter-spacing: 0.18em; }
+.stvoo-ui .tracking-\[0\.2em\] { letter-spacing: 0.2em; }
 .stvoo-ui .tracking-normal { letter-spacing: 0em; }
+.stvoo-ui .text-\[\#7b879a\] { --tw-text-opacity: 1; color: rgb(123 135 154 / var(--tw-text-opacity, 1)); }
 .stvoo-ui .text-amber-700 { --tw-text-opacity: 1; color: rgb(180 83 9 / var(--tw-text-opacity, 1)); }
 .stvoo-ui .text-blue-800 { --tw-text-opacity: 1; color: rgb(30 64 175 / var(--tw-text-opacity, 1)); }
 .stvoo-ui .text-brand-600 { --tw-text-opacity: 1; color: rgb(23 74 230 / var(--tw-text-opacity, 1)); }
@@ -173,6 +206,7 @@
   color-scheme: light;
   --background: #f4f5f7;
   --foreground: #111827;
+  --stvoo-font-sans: Inter, "Plus Jakarta Sans", Geist, Manrope, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   --stvoo-scene-background: radial-gradient(ellipse at 95% 0%, #2863c8 0%, transparent 55%), radial-gradient(ellipse at 5% 100%, #1b4485 0%, transparent 58%), #102e61;
 }
 
@@ -244,7 +278,7 @@
     radial-gradient(circle at top right, rgba(30, 94, 255, 0.06), transparent 32rem),
     #f4f5f7;
   color: var(--foreground);
-  font-family: Inter, "Plus Jakarta Sans", Geist, Manrope, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-family: var(--stvoo-font-sans);
   text-rendering: optimizeLegibility;
 }
 
@@ -328,17 +362,21 @@
 .stvoo-ui button[aria-label="Close"]::before { content: none; }
 .stvoo-ui .placeholder\:text-slate-400::placeholder { --tw-text-opacity: 1; color: rgb(148 163 184 / var(--tw-text-opacity, 1)); }
 .stvoo-ui .hover\:border-slate-300:hover { --tw-border-opacity: 1; border-color: rgb(203 213 225 / var(--tw-border-opacity, 1)); }
+.stvoo-ui .hover\:bg-brand-50:hover { --tw-bg-opacity: 1; background-color: rgb(238 244 255 / var(--tw-bg-opacity, 1)); }
 .stvoo-ui .hover\:bg-brand-600:hover { --tw-bg-opacity: 1; background-color: rgb(23 74 230 / var(--tw-bg-opacity, 1)); }
 .stvoo-ui .hover\:bg-red-50:hover { --tw-bg-opacity: 1; background-color: rgb(254 242 242 / var(--tw-bg-opacity, 1)); }
 .stvoo-ui .hover\:bg-red-700:hover { --tw-bg-opacity: 1; background-color: rgb(185 28 28 / var(--tw-bg-opacity, 1)); }
 .stvoo-ui .hover\:bg-slate-100:hover { --tw-bg-opacity: 1; background-color: rgb(241 245 249 / var(--tw-bg-opacity, 1)); }
 .stvoo-ui .hover\:bg-slate-50:hover { --tw-bg-opacity: 1; background-color: rgb(248 250 252 / var(--tw-bg-opacity, 1)); }
 .stvoo-ui .hover\:text-brand-700:hover { --tw-text-opacity: 1; color: rgb(20 59 184 / var(--tw-text-opacity, 1)); }
+.stvoo-ui .hover\:text-slate-700:hover { --tw-text-opacity: 1; color: rgb(51 65 85 / var(--tw-text-opacity, 1)); }
 .stvoo-ui .hover\:text-slate-950:hover { --tw-text-opacity: 1; color: rgb(2 6 23 / var(--tw-text-opacity, 1)); }
 .stvoo-ui .focus\:ring-brand-500:focus { --tw-ring-opacity: 1; --tw-ring-color: rgb(30 94 255 / var(--tw-ring-opacity, 1)); }
 .stvoo-ui .disabled\:cursor-not-allowed:disabled { cursor: not-allowed; }
 .stvoo-ui .disabled\:opacity-60:disabled { opacity: 0.6; }
 .stvoo-ui :is(.group[open] .group-open\:rotate-180) { --tw-rotate: 180deg; transform: translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y)); }
+@media (prefers-reduced-motion: reduce) {
+ .stvoo-ui .motion-reduce\:animate-none { animation: none; } }
 @media (min-width: 640px) {
  .stvoo-ui .sm\:block { display: block; }
  .stvoo-ui .sm\:inline { display: inline; }

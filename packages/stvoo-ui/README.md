@@ -19,3 +19,5 @@ Import `styles.css` once in global CSS. Import `auth.css` only when using the
 account-access layout. Each application can retain app-scoped overrides.
 
 For apps without Tailwind, import `@stvoo/ui/standalone.css` and wrap shared controls in `className="stvoo-ui"`. Its utilities are scoped and do not reset application styles. Never import the native HTML server renderer into a browser bundle.
+
+Typography is owned by the --stvoo-font-sans token in styles.css and included in standalone.css. Headings and controls inherit this stack; consumers should not load alternate app fonts or redefine font families. The Tailwind font-sans utility references the same token.

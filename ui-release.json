@@ -1,8 +1,8 @@
 {
   "name": "@stvoo/ui",
-  "version": "0.1.13",
-  "archive": "vendor/stvoo-ui-0.1.13.tgz",
-  "sha256": "7f427835373e070f855e8606a53d28a4d3e8a48e1d33c07c1c86739d0f9956c9",
-  "manifestSha256": "bf9140b604f091a209df58edce6ea6b09475097934bd189fcd879a0e6e278f0a",
-  "sourceSha256": "97f4e2763d5deddb87d5692e7df902341f86c516c28116fcfa8dfe46e4394d72"
+  "version": "0.1.15",
+  "archive": "vendor/stvoo-ui-0.1.15.tgz",
+  "sha256": "a81d96af018b812b2dff3fca2e0cec60863b58ea073dee212e63a711bb616416",
+  "manifestSha256": "be4f72f2a4465bcde38bf48e91f13bb346746809b6ca565d4f5b01ce94881e92",
+  "sourceSha256": "59de5ac8af63fc1881b7a31692215effc67044007a85eefaad42fc7477dec698"
 }

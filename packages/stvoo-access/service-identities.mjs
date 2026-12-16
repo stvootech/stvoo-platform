@@ -1,7 +1,7 @@
 import {isBusinessProduct} from './business-product.mjs';
 export const isModularProduct=value=>value==='stvoo-modular';
 export const isAccountServiceProduct=value=>isBusinessProduct(value)||isModularProduct(value);
-export const modularServiceOperations=Object.freeze(['redeem','verify']);
+export const modularServiceOperations=Object.freeze(['redeem','verify','beginWorkspaceLogin','resendWorkspaceLogin','cancelWorkspaceLogin','completeWorkspaceLogin']);
 const identifier=value=>typeof value==='string'&&/^[A-Za-z0-9_-]{1,100}$/.test(value);
 export const DIRECTORY_OPERATIONS=Object.freeze(['directoryList','directoryFindById','directoryFindByHost']);
 export function serviceGrantsMode(env){

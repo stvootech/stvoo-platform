@@ -7,7 +7,7 @@ import { Eye, EyeOff, KeyRound, Loader2, LockKeyhole, Mail } from "lucide-react"
 import { Button } from "@stvoo/ui/button";
 import { Input } from "@stvoo/ui/input";
 import { AuthPageCard } from "./auth-card";
-export function LoginForm({ initialOtp = false, hasPendingOtp = false, otpReturnTo = '/', centralLoginUrl }: { initialOtp?: boolean; hasPendingOtp?: boolean; otpReturnTo?: string; centralLoginUrl?: string }) {
+export function LoginForm({ initialOtp = false, hasPendingOtp = false, otpReturnTo = '/', centralLoginUrl, recoveryUrl = '/forgot-password', signupAction }: { initialOtp?: boolean; hasPendingOtp?: boolean; otpReturnTo?: string; centralLoginUrl?: string; recoveryUrl?: string | null; signupAction?: () => void }) {
   const { otpMode, otpRequestsRemaining, error, notice, isPending, pendingLabel, slowRequest, showPassword, setShowPassword, onSubmit, resendOtp, centralError, backToSignIn } = useLoginFlow({ initialOtp, hasPendingOtp, otpReturnTo, centralLoginUrl });
   return (
     <AuthPageCard title={otpMode ? "Check your inbox." : undefined} description={otpMode ? "Enter the six-digit code sent to your email to finish signing in." : undefined}>
@@ -91,9 +91,9 @@ export function LoginForm({ initialOtp = false, hasPendingOtp = false, otpReturn
 
           <div className="flex items-center justify-between gap-4">
             <CheckboxField label="Remember me" name="remember" />
-            <a className="text-sm font-medium text-brand-600 hover:text-brand-700" href="/forgot-password">
+            {recoveryUrl && <a className="text-sm font-medium text-brand-600 hover:text-brand-700" href={recoveryUrl}>
               Forgot password?
-            </a>
+            </a>}
           </div>
         </>
       )}
@@ -117,6 +117,7 @@ export function LoginForm({ initialOtp = false, hasPendingOtp = false, otpReturn
         </div>
       )}
     </form>
+    {signupAction && !otpMode && <Button type="button" variant="ghost" className="mt-2" onClick={signupAction}>Create a studio</Button>}
     <p role="status" aria-live="polite" aria-atomic="true" className="sr-only">
       {isPending ? slowRequest ? 'This is taking longer than usual. Please keep this page open while sign-in finishes.' : pendingLabel : ''}
     </p>
