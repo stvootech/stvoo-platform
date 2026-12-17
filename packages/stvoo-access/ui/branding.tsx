@@ -1,4 +1,26 @@
 import {DEFAULT_LOGO_DATA_URL} from '../default-logo.mjs';
+import {BUSINESS_PRODUCT_NAME,businessDisplayName} from '../business-branding.mjs';
+import {authScene,modularAuthScene} from './auth-scene.mjs';
+
+export const workspaceAuthProducts = {
+ business: { name: BUSINESS_PRODUCT_NAME, iconUrl: '/api/branding/logo', scene: authScene },
+ modular: { name: 'Stvoo Modular', iconUrl: '/api/auth/workspace-logo', scene: modularAuthScene },
+} as const;
+export type WorkspaceAuthProduct = keyof typeof workspaceAuthProducts;
+export function workspaceAuthBranding(headers:Pick<Headers,'get'>) {
+ if(headers.get('x-stvoo-workspace-auth')!=='1')return null;
+ const key=headers.get('x-stvoo-workspace-product');
+ if(!key||!Object.hasOwn(workspaceAuthProducts,key))return null;
+ const product=key as WorkspaceAuthProduct;
+ const defaults=workspaceAuthProducts[product];
+ let name:string=defaults.name;
+ try{
+  const saved=decodeURIComponent(headers.get('x-stvoo-workspace-name')??'').trim();
+  if(saved&&saved.length<=100)name=product==='business'?businessDisplayName(saved):saved;
+ }catch{/* fall back to the product's name */}
+ const logoDataUrl=headers.get('x-stvoo-workspace-logo')==='1'?defaults.iconUrl:undefined;
+ return {name,logoDataUrl,product,iconUrl:defaults.iconUrl};
+}
 
 export type AuthBranding = {name:string;logoDataUrl?:string|null};
 
