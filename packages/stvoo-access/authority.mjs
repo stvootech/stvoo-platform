@@ -91,7 +91,7 @@ export async function createAccountAuthority(env, { db, passwords, workspace, se
       accounts=createAccountIdentity({db,passwords,secret:env.CENTRAL_SESSION_SECRET,discover:discoverWorkspaceUsers,verifyLegacy:legacyWorkspaceUser,
         linkIdentity:store.linkVerifiedIdentity,createSession:store.createVerifiedSession,
         sendOtp:(email,code,workspace,options)=>mail('otp',email,code,workspace,options?.central!==false),sendReset:(email,code,workspace,options)=>mail('reset',email,code,workspace,options?.central!==false),
-        notifyChanged:(email,workspace)=>mail('changed',email,'',workspace),
+        notifyChanged:(email,workspace,options)=>mail('changed',email,'',workspace,options?.central!==false),
         workspaceAllowed:async(_email,tenantId,users)=>{
           const workspace=users.find(user=>user.tenantId===tenantId);
           if(!workspace||!await legacyWorkspaceUser(workspace,undefined,true))return false;
@@ -146,10 +146,10 @@ export async function createAccountAuthority(env, { db, passwords, workspace, se
       cancelWorkspaceLogin:challenge=>accounts.cancel(challenge),
       completeWorkspaceLogin:(challenge,code,ip,flow,workspaceOrigin)=>workspaceRequest(flow.tenantId,()=>store.completeWorkspaceLogin(challenge,code,ip,flow,workspaceOrigin)),
       verify:async(proof,workspace)=>Boolean(accounts&&await accounts.verifySession(proof.sessionHash,proof.identityId,proof.version)&&(!workspace||await store.hasWorkspaceMembership(proof.identityId,workspace.tenantId,workspace.userId))),
-      changePassword:(email,currentPassword,newPassword)=>accounts.changePassword(email,currentPassword,newPassword),
+      changePassword:(email,currentPassword,newPassword,options)=>accounts.changePassword(email,currentPassword,newPassword,options),
       requestReset:(identifier,ip,options)=>accounts.requestReset(identifier,ip,options),
       validReset:token=>accounts.validReset(token),
-      resetPassword:(token,password,ip)=>accounts.resetPassword(token,password,ip),
+      resetPassword:(token,password,ip,options)=>accounts.resetPassword(token,password,ip,options),
       async close() { await close(); } };
   } catch (error) { await close(); throw error; }
 }

@@ -39,7 +39,20 @@ export function createExternalProducts({ db, env, fetcher = fetch }) {
     if (!await allowedOrigin(row)) throw new Error('Product workspace origin mismatch.');
     const response = await fetcher(origin + '/api/platform/identity', { method: 'POST', redirect: 'error', cache: 'no-store', signal: AbortSignal.timeout(8000), headers: { 'Content-Type':'application/json', Authorization:`Bearer ${secret(row)}` }, body: JSON.stringify({ action, workspaceId:row.tenantId, clientId:row.clientId, ...data }) });
     if (!response.ok) throw new Error('Product identity verification is unavailable.');
-    const text = await response.text(); if (text.length > 16384) throw new Error('Invalid product response.');
+    const limit = action === 'mail-branding' ? 1_026_048 : 16384;
+    const reader = response.body?.getReader();
+    if (!reader) throw new Error('Invalid product response.');
+    const chunks = []; let size = 0;
+    try {
+      for (;;) {
+        const {value, done} = await reader.read();
+        if (done) break;
+        size += value.byteLength;
+        if (size > limit) { await reader.cancel(); throw new Error('Invalid product response.'); }
+        chunks.push(value);
+      }
+    } finally { reader.releaseLock(); }
+    const text = Buffer.concat(chunks).toString('utf8');
     return JSON.parse(text);
   }
   function userRecord(value, email, userId) {
@@ -57,6 +70,15 @@ export function createExternalProducts({ db, env, fetcher = fetch }) {
       await db.$queryRawUnsafe('SELECT codeHash,productId,tenantId,userId,challenge,expiresAt,usedAt FROM ProductAccessCode LIMIT 0');
     },
     isProduct: workspace => workspace?.appId === productId,
+    async mailBranding(workspace) {
+      const [row] = await rows(workspace.tenantId);
+      if (!row || canonical(row.origin,production) !== canonical(workspace.origin,production)) return null;
+      const result = await request(row,'mail-branding',{});
+      const branding = result?.branding;
+      if (typeof branding?.name !== 'string' || branding.name.length > 60) return null;
+      const logo = branding.logoDataUrl;
+      return {name:branding.name,logoDataUrl:typeof logo==='string'&&logo.length<=1_024_025&&/^data:image\/(?:png|jpeg|webp|gif);base64,[a-z0-9+/]+=*$/i.test(logo)?logo:null};
+    },
     async discover(email, { tenantId } = {}) {
       if (!enabled || typeof email !== 'string' || !email.includes('@')) return { users:[], unavailable:false };
       const users = []; let unavailable = false;

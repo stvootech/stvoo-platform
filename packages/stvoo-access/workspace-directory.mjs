@@ -1,6 +1,6 @@
 import {sha256} from './central-protocol.mjs';
 import {AsyncLocalStorage} from 'node:async_hooks';
-import {businessEmailName} from './business-branding.mjs';
+import {workspaceDisplayName} from './business-branding.mjs';
 
 // Admin owns registry decryption; this adapter receives only verified bindings.
 // Every short-lived client closes before its operation/request returns. No CRM model client, timers,
@@ -53,7 +53,7 @@ export function createWorkspaceDirectory({registry,createClient}){
    return {id:user.id,email:user.email,stamp:sha256(user.passwordHash)};
   },metadataClient),
   verifyEmail:(workspace,email)=>withWorkspace(workspace.tenantId,db=>db.$executeRawUnsafe("UPDATE User SET status='ACTIVE' WHERE id=? AND email=? AND status='INVITED' AND deletedAt IS NULL",workspace.userId,email)),
-  branding:tenantId=>withWorkspace(tenantId,async db=>{const [row]=await db.$queryRawUnsafe("SELECT name,logoDataUrl,senderEmail FROM AppBranding WHERE id='default'");return {...(row||{senderEmail:null,logoDataUrl:null}),name:businessEmailName(row?.name)};}),
+  branding:tenantId=>withWorkspace(tenantId,async db=>{const [row]=await db.$queryRawUnsafe("SELECT name,logoDataUrl,senderEmail FROM AppBranding WHERE id='default'");return {...(row||{senderEmail:null,logoDataUrl:null}),name:workspaceDisplayName('business',row?.name)};}),
   requestReset:async()=>{throw Error('Legacy workspace reset is disabled; use central account recovery.');}
  };
 }

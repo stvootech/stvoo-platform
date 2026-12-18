@@ -1,3 +1,5 @@
+import { Readable } from 'node:stream';
+import { pipeline } from 'node:stream/promises';
 import { createHash, createHmac, timingSafeEqual, randomBytes, createCipheriv, createDecipheriv } from 'node:crypto';
 
 export const sha256 = value => createHash('sha256').update(value).digest('hex');
@@ -60,4 +62,68 @@ export function verifyWorkspaceLogoutTicket(secret, ticket, now = Date.now()) {
     if (!Number.isSafeInteger(data.issuedAt) || data.issuedAt > now + 5000 || now - data.issuedAt > 60000 || !/^[A-Za-z0-9_-]{1,100}$/.test(data.tenantId || '') || typeof data.userId !== 'string' || !data.userId || data.userId.length > 191) return null;
     return { tenantId: data.tenantId, userId: data.userId };
   } catch { return null; }
+}
+const workspaceAccountPages = new Set(['/', '/login', '/forgot-password', '/reset-password']);
+const workspaceAccountAsset = /^\/account-ui\/_next\/static\/(?:[\w./()[\]-]|%5[bd])+$/i;
+
+export function isWorkspaceAccountPage(url = '/') {
+  return workspaceAccountPages.has(url.split('?')[0]);
+}
+
+export async function proxyWorkspaceAccountUi(request, response, {
+  origin, product, workspace = true, hasSession, hasPendingOtp, readBranding, fetcher = fetch,
+}) {
+  if (!origin || !['GET', 'HEAD'].includes(request.method)) return false;
+
+  const [pathname, query] = (request.url || '/').split('?', 2);
+  const asset = pathname === '/stvoo-wordmark.svg' ||
+    (workspaceAccountAsset.test(pathname) && !pathname.split('/').some(part => part === '.' || part === '..'));
+  if (!asset && (!workspace || !isWorkspaceAccountPage(pathname) || (pathname === '/' && hasSession))) return false;
+
+  const target = new URL(asset ? pathname.replace(/^\/account-ui/, '') : pathname === '/login' ? '/' : pathname, origin);
+  const headers = {};
+  if (!asset) {
+    headers['x-stvoo-workspace-auth'] = '1';
+    headers['x-stvoo-workspace-product'] = product;
+    const branding = await readBranding?.();
+    if (branding?.name) headers['x-stvoo-workspace-name'] = encodeURIComponent(branding.name);
+    if (branding?.logoDataUrl) headers['x-stvoo-workspace-logo'] = '1';
+    if (hasPendingOtp) headers['x-stvoo-workspace-otp'] = '1';
+
+    const incoming = new URLSearchParams(query);
+    for (const key of ['next', 'message', 'centralError']) {
+      const value = incoming.get(key);
+      if (!value) continue;
+      if (product === 'business' ? value.length < 256 :
+          key !== 'next' && /^(?:password-set|password-reset|1)$/.test(value)) {
+        target.searchParams.set(key, value);
+      }
+    }
+  }
+
+  const upstream = await fetcher(target, {
+    method: request.method, headers, redirect: 'error', signal: AbortSignal.timeout(12000),
+  });
+  if (!asset && upstream.headers.get('x-stvoo-workspace-auth') !== '1') {
+    await upstream.body?.cancel();
+    throw new Error('The shared workspace sign-in page is unavailable.');
+  }
+
+  const replyHeaders = {
+    'content-type': upstream.headers.get('content-type') || 'application/octet-stream',
+    'cache-control': asset ? upstream.headers.get('cache-control') || 'no-store' : 'private, no-store',
+    'x-content-type-options': 'nosniff',
+    'x-frame-options': 'DENY',
+    // Login handoff POSTs need the workspace Origin. Recovery URLs can carry tokens.
+    'referrer-policy': pathname === '/' || pathname === '/login' ? 'strict-origin' : 'no-referrer',
+  };
+  if (!asset) {
+    replyHeaders['content-security-policy'] = "default-src 'self'; script-src 'self' 'unsafe-inline'; " +
+      "style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self' data:; " +
+      "connect-src 'self'; form-action 'self' " + target.origin + "; base-uri 'self'; object-src 'none'; frame-ancestors 'none'";
+  }
+  response.writeHead(upstream.status, replyHeaders);
+  if (upstream.body) await pipeline(Readable.fromWeb(upstream.body), response);
+  else response.end();
+  return true;
 }

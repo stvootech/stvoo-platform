@@ -44,7 +44,8 @@ export function createAccountIdentity({ db, passwords, secret, discover, verifyL
   }
   async function startLogin(identifier,password,ip,{remember=false,tenantId}={}) {
     const startedAt=Date.now();
-    await throttle('login-ip:'+ip,50);await throttle('login-id:'+normalize(identifier),8);
+    await throttle('login-ip:'+ (tenantId??'_central')+':'+ip,50);
+    await throttle('login-id:'+normalize(identifier),8);
     if(!validPassword(password))throw new AccessError('Use a password of 8–72 bytes.',422);
     const email=await resolveEmail(identifier,password,tenantId),account=await credential(email);
     if(account && account.status!=='ACTIVE')throw new AccessError('Invalid email or password.',401);
@@ -75,8 +76,8 @@ export function createAccountIdentity({ db, passwords, secret, discover, verifyL
     if(!result)throw new AccessError('Code or reset link is invalid or expired.',401);
     return result;
   }
-  async function installCredential(email,hash,{enrollOnly=false,expectedHash}={}) {
-    const users=await usersFor(email);
+  async function installCredential(email,hash,{enrollOnly=false,expectedHash,verifiedUsers}={}) {
+    const users=verifiedUsers??await usersFor(email);
     if(!users.length)throw new AccessError('Workspace access is unavailable.',403);
     const identity=await linkIdentity(email,users);
     await db.$transaction(async tx=>{
@@ -92,24 +93,34 @@ export function createAccountIdentity({ db, passwords, secret, discover, verifyL
     });
     return identity;
   }
-  async function completeLogin(challenge,code,ip,{tenantId}={}) {
-    await throttle('otp-ip:'+ip,30);
+  async function completeLogin(challenge,code,_ip,{tenantId}={}) {
+    // consumeChallenge enforces five failures, expiry and one-time use in the database.
+    // A reverse proxy may present the same IP for many unrelated OTP challenges.
     if(!/^\d{6}$/.test(code||''))throw new AccessError('Enter the six-digit login code.',422);
     const row=await consumeChallenge(challenge,code,['LOGIN','ENROLL']);
     const pendingAccount=await credential(row.email);
     if(pendingAccount&&pendingAccount.status!=='ACTIVE')throw new AccessError('Account unavailable.',403);
-    if(tenantId){const scoped=await usersFor(row.email,tenantId);if(!scoped.some(user=>user.tenantId===tenantId)||(workspaceAllowed&&!await workspaceAllowed(row.email,tenantId,scoped)))throw new AccessError('Workspace access is unavailable.',403);}
+    let requestedWorkspace;
+    if(tenantId){
+      const scoped=await usersFor(row.email,tenantId);
+      requestedWorkspace=scoped.find(user=>user.tenantId===tenantId);
+      if(!requestedWorkspace||(workspaceAllowed&&!await workspaceAllowed(row.email,tenantId,scoped)))
+        throw new AccessError('Workspace access is unavailable.',403);
+    }
     if(verifyEmail)await verifyEmail(row.email,tenantId);
-    if(row.intent==='ENROLL')await installCredential(row.email,row.passwordHash,{enrollOnly:true});
+    // Direct workspace sign-in grants only that workspace. Web discovers all eligible memberships.
+    const users=requestedWorkspace?[requestedWorkspace]:await usersFor(row.email);
+    if(row.intent==='ENROLL')await installCredential(row.email,row.passwordHash,{enrollOnly:true,verifiedUsers:users});
     const account=await credential(row.email);
     if(!account?.passwordHash||account.status!=='ACTIVE')throw new AccessError('Account unavailable.',403);
     if(!sameSecret(account.passwordHash,row.passwordHash))throw new AccessError('Your password changed. Please sign in again.',401);
-    const users=await usersFor(row.email),session=await createSession(row.email,users,Boolean(row.rememberLogin));
+    const session=await createSession(row.email,users,Boolean(row.rememberLogin),tenantId);
     await db.$executeRawUnsafe('INSERT INTO AccountSession(tokenHash,identityId,credentialVersion,rememberLogin) VALUES (?,?,?,?)',sha256(session),account.id,account.version,Boolean(row.rememberLogin));
     return {token:session,remember:Boolean(row.rememberLogin)};
   }
-  async function resend(challenge,ip,{tenantId}={}) {
-    await throttle('resend-ip:'+ip,12);
+  async function resend(challenge,_ip,{tenantId}={}) {
+    if(!safeToken(challenge))throw new AccessError('Login code expired. Please sign in again.',401);
+    // The issued challenge already enforces a cooldown and a durable three-resend cap.
     const code=String(randomInt(0,1000000)).padStart(6,'0');
     const row=await db.$transaction(async tx=>{
       const [row]=await tx.$queryRawUnsafe("SELECT * FROM AccountChallenge WHERE tokenHash=? AND intent IN ('LOGIN','ENROLL') AND usedAt IS NULL AND expiresAt>CURRENT_TIMESTAMP(3) FOR UPDATE",sha256(challenge||''));
@@ -137,27 +148,27 @@ export function createAccountIdentity({ db, passwords, secret, discover, verifyL
     if(!safeToken(challenge))return false;
     const [row]=await db.$queryRawUnsafe("SELECT tokenHash FROM AccountChallenge WHERE tokenHash=? AND intent='RESET' AND usedAt IS NULL AND expiresAt>CURRENT_TIMESTAMP(3)",sha256(challenge));return Boolean(row);
   }
-  async function resetPassword(challenge,password,ip) {
+  async function resetPassword(challenge,password,ip,{tenantId}={}) {
     await throttle('reset-confirm:'+ip,12);if(!validPassword(password))throw new AccessError('Use a password of 8–72 bytes.',422);
     const row=await consumeChallenge(challenge,null,['RESET']);
     const pendingAccount=await credential(row.email);
     if(pendingAccount&&pendingAccount.status!=='ACTIVE')throw new AccessError('Account unavailable.',403);
     if(verifyEmail)await verifyEmail(row.email);
     await installCredential(row.email,await passwords.hash(password));
-    await notifyPasswordChange(row.email);
+    await notifyPasswordChange(row.email,tenantId);
   }
-  async function notifyPasswordChange(email) {
+  async function notifyPasswordChange(email,tenantId) {
     if(!notifyChanged)return;
-    try { const users=await usersFor(email);if(users[0])await notifyChanged(email,users[0]); }
+    try { const users=await usersFor(email,tenantId);if(users[0])await notifyChanged(email,users[0],{central:!tenantId}); }
     catch { console.error('[stvoo-account] password_change_notification_failed'); }
   }
-  async function changePassword(email,currentPassword,newPassword) {
+  async function changePassword(email,currentPassword,newPassword,{tenantId}={}) {
     await throttle('change-password:'+normalize(email),8);
     if(!validPassword(newPassword))throw new AccessError('Use a password of 8–72 bytes.',422);
     const account=await credential(email);
     if(!account?.passwordHash||account.status!=='ACTIVE'||!await passwords.compare(currentPassword,account.passwordHash))throw new AccessError('Current password is incorrect.',400);
     await installCredential(account.email,await passwords.hash(newPassword),{expectedHash:account.passwordHash});
-    await notifyPasswordChange(account.email);
+    await notifyPasswordChange(account.email,tenantId);
   }
   async function verifySession(hash,identityId,version) {
     const [row]=await db.$queryRawUnsafe("SELECT s.identityId FROM AccountSession s JOIN AccountCredential c ON c.identityId=s.identityId AND c.version=s.credentialVersion JOIN AccessSession a ON a.tokenHash=s.tokenHash AND a.identityId=s.identityId JOIN AccessIdentity i ON i.id=s.identityId WHERE s.tokenHash=? AND s.identityId=? AND s.credentialVersion=? AND a.expiresAt>CURRENT_TIMESTAMP(3) AND i.status='ACTIVE'",hash,identityId,version);return Boolean(row);

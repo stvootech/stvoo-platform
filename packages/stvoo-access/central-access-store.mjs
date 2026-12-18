@@ -58,12 +58,13 @@ export function createCentralAccessStore(db, { production = true, passwords = { 
     const [row] = await db.$queryRawUnsafe(`SELECT i.id,i.email,${ACCESS_SESSION_EXPIRY_UTC_SQL} expiresAt FROM AccessSession s JOIN AccessIdentity i ON i.id=s.identityId WHERE s.tokenHash=? AND s.expiresAt>CURRENT_TIMESTAMP(3) AND i.status='ACTIVE'`, sha256(secret));
     return row || null;
   }
-  async function authenticatedChoices(identityId, secret) {
-    if (!workspaceUser) return choices(identityId);
+  async function authenticatedChoices(identityId, secret, tenantId) {
+    if (!workspaceUser) return (await choices(identityId)).filter(workspace=>!tenantId||workspace.tenantId===tenantId);
     const session = await sessionIdentity(secret);
     if (!session || session.id !== identityId) return [];
     const grants = sessionGrants(secret), result = [];
     for (const workspace of await choices(identityId)) {
+      if (tenantId && workspace.tenantId !== tenantId) continue;
       const grant = grants.find(g => g.tenantId === workspace.tenantId && g.userId === workspace.userId);
       if (!grant) continue;
       const user = await workspaceUser(workspace);
@@ -99,15 +100,17 @@ export function createCentralAccessStore(db, { production = true, passwords = { 
     linkVerifiedIdentity: registerVerifiedUsers,
     exchangeSecret: tenantId => externalProducts?.exchangeSecret(tenantId),
     async hasWorkspaceMembership(identityId,tenantId,userId) { return (await choices(identityId)).some(row=>row.tenantId===tenantId&&row.userId===userId); },
-    async createVerifiedSession(email, verified, remember = false) {
+    async createVerifiedSession(email, verified, remember = false, requiredTenantId) {
       const identity = await registerVerifiedUsers(email, verified);
       const grants = [];
       for (const workspace of await choices(identity.id)) {
+        if (requiredTenantId && workspace.tenantId !== requiredTenantId) continue;
         if (!verified.some(user => user.tenantId === workspace.tenantId && user.userId === workspace.userId)) continue;
         const user = await workspaceUser(workspace);
         if (user) grants.push({ tenantId: workspace.tenantId, userId: workspace.userId, stamp: user.stamp });
       }
-      if (!grants.length) throw new AccessError('Workspace access is unavailable.', 403);
+      if (!grants.length || (requiredTenantId && !grants.some(grant=>grant.tenantId===requiredTenantId)))
+        throw new AccessError('Workspace access is unavailable.', 403);
       if (grants.length > 16) throw new AccessError('Too many workspaces for this sign-in.', 400);
       const payload = Buffer.from(JSON.stringify(grants)).toString('base64url');
       let session = token()+'.'+payload; session += '.'+proof(session);
@@ -196,8 +199,8 @@ export function createCentralAccessStore(db, { production = true, passwords = { 
       return domain ? origin + '/' : null;
     },
     async authorize(identityId, { tenantId, challenge, state }, sessionSecret) {
-      if (!safeToken(challenge) || !safeToken(state)) throw new AccessError();
-      const workspace = (await authenticatedChoices(identityId, sessionSecret)).find(row => row.tenantId === tenantId);
+      if (typeof tenantId !== 'string' || !/^[A-Za-z0-9_-]{1,100}$/.test(tenantId) || !safeToken(challenge) || !safeToken(state)) throw new AccessError();
+      const [workspace] = await authenticatedChoices(identityId, sessionSecret, tenantId);
       if (!workspace) throw new AccessError('Workspace access is unavailable.', 403);
       const code = token(), redirectUri = `${workspace.origin}/api/auth/central/callback`;
       if (workspaceUser) { const user = await workspaceUser(workspace), grant = sessionGrants(sessionSecret)?.find(g=>g.tenantId===tenantId&&g.userId===workspace.userId); if (!user || !grant || !sameSecret(user.stamp,grant.stamp)) throw new AccessError('Workspace access is unavailable.',403); challenge = pkceChallenge(challenge+':'+user.stamp); }

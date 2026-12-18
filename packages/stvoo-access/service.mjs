@@ -2,13 +2,13 @@ import {isAccountServiceProduct,isModularProduct,modularServiceOperations} from 
 import {randomBytes} from 'node:crypto';
 import {centralOrigin,accountServiceProof,verifyAccountServiceProof} from './central-protocol.mjs';
 import {emailFailureCode} from '../stvoo-email/index.mjs';
-import {validateWorkspaceMail} from './mail-delivery.mjs';
+import {validateAccountEmail,validateWorkspaceMail} from './mail-delivery.mjs';
 import {serviceIdentity,serviceGrant,serviceGrantsMode,DIRECTORY_OPERATIONS} from './service-identities.mjs';
 
 export const ACCOUNT_SERVICE_PATH='/api/account-service';
 const id=value=>typeof value==='string'&&/^[A-Za-z0-9_-]{1,100}$/.test(value);
 const failureCode=error=>typeof error?.code==='string'&&(/^P\d{4}$/.test(error.code)||['ECONNREFUSED','ECONNRESET','ETIMEDOUT','ENOTFOUND','ACCOUNT_HANDOFF_EXPIRED'].includes(error.code))?error.code:'SERVICE_OPERATION_FAILED';
-const operations={beginWorkspaceLogin:2,resendWorkspaceLogin:3,cancelWorkspaceLogin:1,completeWorkspaceLogin:5,verify:2,changePassword:3,requestReset:3,validReset:1,resetPassword:3,redeem:1,recordEmailStatus:1,sendWorkspaceMail:1,emailConfiguration:0,directoryList:0,directoryFindById:1,directoryFindByHost:1};
+const operations={beginWorkspaceLogin:2,resendWorkspaceLogin:3,cancelWorkspaceLogin:1,completeWorkspaceLogin:5,verify:2,changePassword:3,requestReset:3,validReset:1,resetPassword:3,redeem:1,recordEmailStatus:1,sendWorkspaceMail:1,sendAccountEmail:1,emailConfiguration:0,directoryList:0,directoryFindById:1,directoryFindByHost:1};
 export function accountServiceConfig(env){
  const origin=centralOrigin(env.CENTRAL_AUTHORITY_ORIGIN,env.NODE_ENV==='production');
  const secret=env.CENTRAL_SERVICE_SECRET;
@@ -41,6 +41,7 @@ export function createAccountServiceClient({env=process.env,tenantId,fetcher=fet
   directoryList:()=>call('directoryList',[],'_directory'),
   directoryFindByHost:host=>call('directoryFindByHost',[host],'_directory'),
   directoryFindById:scope=>call('directoryFindById',[scope],scope),
+  sendAccountEmail:event=>call('sendWorkspaceMail',[event]),
   sendWorkspaceMail:message=>call('sendWorkspaceMail',[validateWorkspaceMail(message)]),
   emailConfiguration:()=>call('emailConfiguration',[]),
   beginWorkspaceLogin:(input,flow)=>call('beginWorkspaceLogin',[input,flow]),
@@ -93,6 +94,13 @@ export function createAccountServiceHandler({env,getAuthority,getMailService,get
    }
    const binding=await authorizeWorkspace(frame.tenantId,principal);if(!binding||(isModularProduct(principal.productId)&&binding.productId!==principal.productId))return json({ok:false},403);
    const args=frame.args,op=frame.operation;
+   if(op==='sendAccountEmail'||(op==='sendWorkspaceMail'&&args[0]?.kind)){
+    const event=validateAccountEmail(args[0]);
+    await (await getMailService()).sendAccountEmail({
+     tenantId:frame.tenantId,origin:binding.origin,appId:isModularProduct(principal.productId)?'stvoo-modular':'crm',
+    },event);
+    return json({ok:true,value:null});
+   }
    if(op==='sendWorkspaceMail'){
     validateWorkspaceMail(args[0]);
     await (await getMailService()).send(frame.tenantId,args[0]);
@@ -106,7 +114,8 @@ export function createAccountServiceHandler({env,getAuthority,getMailService,get
    if(op==='requestReset'&&args[2]?.tenantId!==frame.tenantId)return json({ok:false},403);
    if(op==='redeem'&&args[0]?.tenantId!==frame.tenantId)return json({ok:false},403);
    if(op==='recordEmailStatus'&&args[0]?.workspaceId!==frame.tenantId)return json({ok:false},403);
-   const authority=await getAuthority();const value=await authority[op](...args);
+   const authority=await getAuthority();
+   const value=op==='resetPassword'||op==='changePassword'?await authority[op](...args,{tenantId:frame.tenantId}):await authority[op](...args);
    return json({ok:true,value:value??null});
   }catch(error){const status=[400,401,403,409,422,429].includes(error?.status)?error.status:503;try{logFailure({operation:frame.operation,status,code:failureCode(error)});}catch{/* diagnostics cannot change authorization or the response */}return json({ok:false,...(frame.operation==='sendWorkspaceMail'?{code:emailFailureCode(error)}:{})},status,status===429?{'retry-after':String(Math.max(1,Math.min(86400,Number(error.retryAfter)||900)))}:{});}
  };

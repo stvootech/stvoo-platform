@@ -1,8 +1,8 @@
 {
   "name": "@stvoo/access",
-  "version": "0.1.3",
-  "archive": "vendor/stvoo-access-0.1.3.tgz",
-  "sourceSha256": "21a2a0f5388ce693e77809558b35f06769209653131c3e61fc10ac7b51d524f3",
-  "sha256": "330d19ef4faa5cc64a52a77914da885cd4108f2066b78669aa7ffbf64310df78",
-  "manifestSha256": "5ce0fd9c084504ce7851428b24e52fff4029d6235d963fc3c269e661e18dec3c"
+  "version": "0.1.9",
+  "archive": "vendor/stvoo-access-0.1.9.tgz",
+  "sourceSha256": "d7c78ea44757ae86e2017d965fa3e86efcb73f3db7e6122733fcfe5ce3b784bc",
+  "sha256": "6a3bc07e22f22bdfb13261a54b228e3de5b2862e6a668057a1c60ee5de5881ac",
+  "manifestSha256": "8665179dc341f33df767738eb6f127edb31db945ae90b66c09f3c12575163a7b"
 }

@@ -1,6 +1,6 @@
 {
   "name": "@stvoo/access",
-  "version": "0.1.3",
+  "version": "0.1.9",
   "private": true,
   "type": "module",
   "description": "Shared customer account authority, service protocol and login forms; independent of administrator authentication.",
@@ -17,12 +17,34 @@
     },
     "./package.json": "./package.json",
     "./login-form": "./ui/login-form.tsx",
-    "./auth-card": "./ui/auth-card.tsx"
+    "./auth-card": "./ui/auth-card.tsx",
+    "./session-policy": {
+      "types": "./auth-session-policy.d.mts",
+      "import": "./auth-session-policy.mjs"
+    },
+    "./branding": {
+      "types": "./business-branding.d.mts",
+      "import": "./business-branding.mjs"
+    }
   },
   "peerDependencies": {
     "@stvoo/ui": ">=0.1.14 <1",
     "lucide-react": ">=0.500 <1",
     "next": ">=15 <17",
     "react": ">=18 <20"
+  },
+  "peerDependenciesMeta": {
+    "@stvoo/ui": {
+      "optional": true
+    },
+    "lucide-react": {
+      "optional": true
+    },
+    "next": {
+      "optional": true
+    },
+    "react": {
+      "optional": true
+    }
   }
 }

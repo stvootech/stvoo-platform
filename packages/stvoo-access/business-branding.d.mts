@@ -6,3 +6,5 @@ export function businessDisplayName(name?: string | null): string;
 export function businessEmailName(name?: string | null): string;
 export function businessCatalogName(productId: string, name: string): string;
 export function businessCatalogSlug(productId: string): string;
+export const MODULAR_PRODUCT_NAME: 'Stvoo Modular';
+export function workspaceDisplayName(product: 'business' | 'modular', name?: string | null): string;

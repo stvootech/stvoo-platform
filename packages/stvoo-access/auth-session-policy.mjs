@@ -27,3 +27,42 @@ export function workspaceSessionDeadline(expiresAt, remember, now = Date.now()) 
   const hardExpiry = new Date(expiresAt).getTime();
   return new Date(remember === false ? Math.min(hardExpiry, now + SESSION_IDLE_SECONDS * 1000) : hardExpiry);
 }
+
+/** One bounded request per tab; no unload logout, because other tabs share the cookie. */
+export function startSessionHeartbeat(browser = window, fetcher = fetch) {
+  let disposed = false, busy = false;
+  const controller = new AbortController();
+  async function ping() {
+    if (disposed || busy) return;
+    busy = true;
+    try {
+      const response = await fetcher('/api/auth/heartbeat', {
+        method: 'POST', credentials: 'same-origin', redirect: 'error', cache: 'no-store',
+        signal: AbortSignal.any([controller.signal, AbortSignal.timeout(8000)])
+      });
+      if (!disposed && response.status === 401) {
+        stop();
+        browser.location.replace('/?sessionExpired=1');
+      }
+    } catch {
+      // A network failure is not proof of logout. Retry at the normal interval.
+    } finally { busy = false; }
+  }
+  const wake = () => { void ping(); };
+  const visible = () => { if (browser.document.visibilityState === 'visible') wake(); };
+  const timer = browser.setInterval(wake, SESSION_HEARTBEAT_SECONDS * 1000);
+  function stop() {
+    if (disposed) return;
+    disposed = true;
+    controller.abort();
+    browser.clearInterval(timer);
+    browser.removeEventListener('pageshow', wake);
+    browser.removeEventListener('online', wake);
+    browser.document.removeEventListener('visibilitychange', visible);
+  }
+  browser.addEventListener('pageshow', wake);
+  browser.addEventListener('online', wake);
+  browser.document.addEventListener('visibilitychange', visible);
+  wake();
+  return stop;
+}

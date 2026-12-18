@@ -43,7 +43,7 @@ export function createCentralAccessHandler({ store, env = process.env }) {
   function redirect(response, location) { response.writeHead(303, { Location: location }); response.end(); }
   function json(response, data, status = 200) { response.writeHead(status, { 'Content-Type': 'application/json; charset=utf-8' }); response.end(JSON.stringify(data)); }
   return async function handle(request, response) {
-    let stage = 'request';
+    let stage = 'request', verifiedWorkspace;
     response.setHeader('Cache-Control', 'private, no-store'); response.setHeader('Vary', 'Host, Cookie'); response.setHeader('Referrer-Policy', 'no-referrer'); response.setHeader('X-Content-Type-Options', 'nosniff'); response.setHeader('X-Frame-Options', 'DENY');
     response.setHeader('Content-Security-Policy', "default-src 'none'; frame-ancestors 'none'");
     try {
@@ -58,6 +58,7 @@ export function createCentralAccessHandler({ store, env = process.env }) {
           if(input.getAll('code').length!==1||input.getAll('verifier').length!==1)throw new AccessError('Invalid sign-in continuation.',422);
           stage='workspace-handoff';
           const pending=await store.consumeWorkspaceBrowserSession(input.get('code'),input.get('verifier'),request.headers.origin);
+          verifiedWorkspace={origin:request.headers.origin,tenantId:pending.flow.tenantId};
           stage='workspace-session';
           const identity=await store.session(pending.session.token);
           if(!identity)throw new AccessError('Account session expired.',401);
@@ -183,6 +184,10 @@ export function createCentralAccessHandler({ store, env = process.env }) {
     } catch (error) {
       if (response.headersSent) { response.destroy(); return; }
       const expected = error instanceof AccessError, status = expected ? error.status : 503;
+      if(verifiedWorkspace&&stage==='workspace-authorization'&&status===403){
+        console.warn('[stvoo-access] workspace_authorization_denied',{tenantId:verifiedWorkspace.tenantId});
+        redirect(response,centralOrigin(verifiedWorkspace.origin,production)+'/?centralError=1');return;
+      }
       if (status === 429) response.setHeader('Retry-After', String(Math.max(1, Math.min(86400, Number(error.retryAfter) || 900))));
       const reference = expected ? undefined : randomUUID();
       if (!expected) console.error('[stvoo-access] request_failed', JSON.stringify({ reference, stage, code: accessFailureCode(error) }));

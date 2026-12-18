@@ -10,10 +10,32 @@ export function validateWorkspaceMail(message) {
  return message;
 }
 
+const eventFields = Object.freeze({
+ 'login-alert': ['deviceLabel','ipAddress','signedInAt'],
+ 'workspace-invitation': ['centralAccount','token'],
+});
+const cleanText = (value, max) =>
+ typeof value==='string'&&value.trim().length>0&&value.length<=max&&!/[\r\n]/.test(value);
+export function validateAccountEmail(event) {
+ if(!event||typeof event!=='object'||Array.isArray(event)||!Object.hasOwn(eventFields,event.kind))throw invalid();
+ const fields=['kind','email','name',...eventFields[event.kind]];
+ if(Object.keys(event).some(key=>!fields.includes(key))||!cleanText(event.name,120)||
+   !cleanText(event.email,254)||!/^[^\s@,;<>]+@[^\s@,;<>]+\.[^\s@,;<>]+$/.test(event.email))throw invalid();
+ if(event.kind==='login-alert'){
+  if(!cleanText(event.deviceLabel,200)||(event.ipAddress!==null&&!cleanText(event.ipAddress,64))||
+    typeof event.signedInAt!=='string'||event.signedInAt.length>40||!Number.isFinite(Date.parse(event.signedInAt)))throw invalid();
+ }else{
+  if(typeof event.centralAccount!=='boolean'||
+    (event.token!==undefined&&(typeof event.token!=='string'||!/^[a-f0-9]{64}$/.test(event.token)))||
+    (!event.centralAccount&&!event.token))throw invalid();
+ }
+ return event;
+}
+
 // Only Admin supplies SMTP settings and sender/attachment data. Callers can
 // never supply a transport, envelope, file path, URL attachment, cc or bcc.
 export function createSmtpDelivery({env,createTransport}) {
- return async(message,branding)=>{
+ return async(message,branding,{retryRejectedSender=false}={})=>{
   if(['SMTP_HOST','SMTP_USER','SMTP_PASSWORD'].some(key=>!env[key]?.trim()))throw Object.assign(Error('Mail unavailable.'),{code:'MAIL_CONFIGURATION'});
   const port=Number(env.SMTP_PORT||587);
   if(!Number.isInteger(port)||port<1||port>65535||(env.SMTP_SECURE&&!['true','false'].includes(env.SMTP_SECURE)))throw Object.assign(Error('Mail unavailable.'),{code:'MAIL_CONFIGURATION'});
@@ -23,7 +45,13 @@ export function createSmtpDelivery({env,createTransport}) {
   const attachments=match?[{filename:'branding-logo',content:Buffer.from(match[3],'base64'),contentType:match[1],cid:'crm-branding-logo'}]:[];
   const transport=createTransport({host:env.SMTP_HOST,port,secure:env.SMTP_SECURE?env.SMTP_SECURE==='true':port===465,connectionTimeout:10000,greetingTimeout:10000,socketTimeout:20000,auth:{user:env.SMTP_USER,pass:env.SMTP_PASSWORD},disableFileAccess:true,disableUrlAccess:true});
   try{
-   const result=await transport.sendMail({from:{name:branding.name,address},to:message.to,subject:message.subject,text:message.text,html:message.html,attachments,disableFileAccess:true,disableUrlAccess:true});
+   const send=sender=>transport.sendMail({from:{name:branding.name,address:sender},to:message.to,subject:message.subject,text:message.text,html:message.html,attachments,disableFileAccess:true,disableUrlAccess:true});
+   const result=await send(address).catch(error=>{
+    const authenticatedSender=env.SMTP_USER.trim();
+    // MAIL FROM was rejected before the server could accept any recipient or message.
+    if(retryRejectedSender&&error?.code==='EENVELOPE'&&error.command==='MAIL FROM'&&error.responseCode===501&&address.toLowerCase()!==authenticatedSender.toLowerCase()&&/^[^\s@,;<>]+@[^\s@,;<>]+\.[^\s@,;<>]+$/.test(authenticatedSender))return send(authenticatedSender);
+    throw error;
+   });
    if(!Array.isArray(result?.accepted)||!result.accepted.length||result.rejected?.length)throw Object.assign(Error('Recipient rejected.'),{code:'EENVELOPE'});
   }finally{transport.close?.();}
  };
