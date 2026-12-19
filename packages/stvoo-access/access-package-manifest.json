@@ -1,9 +1,11 @@
 {
-  "version": "0.1.9",
+  "version": "0.1.10",
   "files": {
     "account-browser-session.mjs": "4249267e1336f3f57462506cb2f39340a76acfdb050bcfb9ef0eaf58fa855418",
     "account-identity-schema.mjs": "8781954973e53bfd651a5ef5d52ec9f76d39eddb53d8c28036a43bac081508eb",
     "account-identity.mjs": "b98870274a7c2a42c37ba86beb503ad454aca27a8090796dbda3b1ceb58646c2",
+    "account-mail-payload.d.mts": "89845acdf8330499b254629ac8d1a88c1258544a5230941a6e3621e56bac0f19",
+    "account-mail-payload.mjs": "007da1af80d947d8407b25a8853f7dedd17b24d38064bfac53529981e890ce0d",
     "auth-session-policy.d.mts": "d817532fdd9529020fc2752cacca02c8deb85476514a297d3253da5452a0d485",
     "auth-session-policy.mjs": "9faea817db0d3eb090dd689554ce44f5d2c0a8774f2bdef13c05c02f8500b79f",
     "authority.mjs": "a55a989fc9f9738e344fd348f08328e18a118fc6a3f73c47c683c4adb868a338",
@@ -27,7 +29,7 @@
     "mail-templates.d.mts": "d755abca6a2042bd8978f186a6557c1a284aacf166d84fb224f5bc22f6ac8f33",
     "mail-templates.mjs": "97fdb6b766213b0059dfc9bd11e8e631d052310da1d0ebf1bf014a66c019fef9",
     "mail.mjs": "2eb1ce4b7f5280be8304cff12f176f3f9e51522bcfae84f227dd0c44a264c724",
-    "package.json": "2523c50bccb66c0a13463ae81ac4bb607ec4cc2335a87ec9a5c8bacaed4b750b",
+    "package.json": "395c343c689394f437f1248317d180d6c87f1a6838873dc41ca62fdba4caf0f0",
     "protocol.d.mts": "7bc5c322ce2575661e8f0fee7bb21022547f92a17820e6baef90393dd0756ccb",
     "protocol.mjs": "81925c7ecaa7fadcfafac886d92f3732fa86b384cd4d25059e5dd0d9188f506b",
     "public-health.mjs": "3f720fb5b457424e4e455a5541553898731c77483b0e1c37a29107fbc1b6ea5c",

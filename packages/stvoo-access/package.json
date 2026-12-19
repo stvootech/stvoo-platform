@@ -1,6 +1,6 @@
 {
   "name": "@stvoo/access",
-  "version": "0.1.9",
+  "version": "0.1.10",
   "private": true,
   "type": "module",
   "description": "Shared customer account authority, service protocol and login forms; independent of administrator authentication.",
@@ -25,6 +25,10 @@
     "./branding": {
       "types": "./business-branding.d.mts",
       "import": "./business-branding.mjs"
+    },
+    "./account-mail-payload": {
+      "types": "./account-mail-payload.d.mts",
+      "import": "./account-mail-payload.mjs"
     }
   },
   "peerDependencies": {

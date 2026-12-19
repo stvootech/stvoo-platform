@@ -73,3 +73,20 @@ test('standalone consumers receive the canonical application frame, surfaces, ov
  const selectors=new Set();css.walkRules(rule=>selectors.add(rule.selector));
  for(const name of [applicationUI.header,applicationUI.main,applicationUI.navigation,'workspace-spotlight','workspace-pulse','surface'])assert.ok(selectors.has('.stvoo-ui .'+name),'Missing canonical style: '+name);
 });
+
+test('account mail payloads satisfy Admin validation without forwarding extra fields', async () => {
+ const { loginAlertPayload, workspaceInvitationPayload } = await import('../packages/stvoo-access/account-mail-payload.mjs');
+ const { validateAccountEmail } = await import('../packages/stvoo-access/mail-delivery.mjs');
+ const recipient = { name: 'Fixture', email: 'member@example.invalid', passwordHash: 'unused' };
+ const signedInAt = new Date('2026-12-19T12:00:00.000Z');
+ const token = 'a'.repeat(64);
+ const wire = value => validateAccountEmail(JSON.parse(JSON.stringify(value)));
+ assert.deepEqual(wire(loginAlertPayload(recipient, { deviceLabel: 'Browser', ipAddress: null, signedInAt, role: 'unused' })), {
+  kind: 'login-alert', name: recipient.name, email: recipient.email, deviceLabel: 'Browser', ipAddress: null, signedInAt: signedInAt.toISOString()
+ });
+ for (const invitation of [{ centralAccount: true }, { centralAccount: true, token }, { centralAccount: false, token }]) {
+  assert.deepEqual(wire(workspaceInvitationPayload(recipient, { ...invitation, role: 'unused' })), {
+   kind: 'workspace-invitation', name: recipient.name, email: recipient.email, ...invitation
+  });
+ }
+});
